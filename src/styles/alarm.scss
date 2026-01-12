@@ -1,0 +1,38 @@
+.alarm-level-1,
+.alarm-level-2,
+.alarm-level-3,
+.alarm-level-4 {
+  width: 40px;
+  height: 22px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+}
+.alarm-level-1 {
+  background: var(--alarm-level-1) !important;
+}
+.alarm-level-2 {
+  color: #060606 !important;
+  background: var(--alarm-level-2) !important;
+}
+.alarm-level-3 {
+  background: var(--alarm-level-3) !important;
+}
+.alarm-level-4 {
+  background: var(--alarm-level-4) !important;
+}
+
+.alarm-status-1 {
+  color: var(--alarm-status-1) !important;
+}
+.alarm-status-2 {
+  color: var(--alarm-status-2) !important;
+}
+.alarm-status-3 {
+  color: var(--alarm-status-3) !important;
+}
+.alarm-status-4 {
+  color: var(--alarm-status-4) !important;
+}

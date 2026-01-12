@@ -1,0 +1,72 @@
+/** 全局SCSS变量 */
+
+:root {
+  --scrollbar-size: 6px; // 滚动条宽度
+  --scrollbar-color: rgba(144, 147, 153, 0.3); // 滚动条颜色
+  --scrollbar-color-hover: rgba(144, 147, 153, 0.5);
+
+  --menu-background: var(--base-color-dark);
+  --menu-text: var(--el-text-color-primary);
+  --menu-active-text: var(--el-menu-active-color);
+  --menu-hover: #263445;
+  --sidebar-logo-background: var(--base-color-dark);
+
+  --base-color: #10243f; // 基础颜色
+  --base-border-color: #314259;
+  --base-color-dark: #041529; // 基础颜色深色
+  --base-color-light: #1f3c65; // 基础颜色浅色
+  --base-danger-color: #f10000;
+  --base-info-color: #1561b7;
+  --base-warning-color: #ff9000;
+  --base-success-color: #2cad05;
+  //告警级别颜色：1提示、2普通、3重要、4严重
+  --alarm-level-1: var(--base-info-color); // 告警等级：提示
+  --alarm-level-2: #fff000; // 告警等级：普通
+  --alarm-level-3: var(--base-warning-color); // 告警等级：重要
+  --alarm-level-4: var(--base-danger-color); // 告警等级：严重
+  //告警处理状态颜色：1待处理、2处理中、3已处理、4误报/转维修
+  --alarm-status-1: var(--base-danger-color); // 告警状态：待处理
+  --alarm-status-2: var(--base-warning-color); // 告警状态：处理中
+  --alarm-status-3: var(--base-success-color); // 告警状态：已处理
+  --alarm-status-4: var(--base-info-color); // 告警状态：误报/转维修
+  --text-color: #cfd3dc; // 自定义文字颜色
+  --text-color-dark: #132135;
+  --base-screen-text-color: #00ffff;
+  --base-screen-border-color: #3a82e8;
+  --el-color-primary: #197ffd; // 修改主题颜色
+  --el-text-color-primary: #829bb8; // 文字颜色
+  --el-border-color: #2a3a53; // 边框颜色
+  --box-shadow-inset: inset 0 0 35px 0 var(--el-text-color-primary); // 内边框样式
+
+  // 修复表格 fixed 列被选中后由于透明色导致叠字的 bug
+  .el-table {
+    --el-table-current-row-bg-color: rgb(235 243 250);
+  }
+  --floor-dialog-height: 600px;
+  --el-color-danger: var(--base-danger-color);
+  --el-color-warning: var(--base-warning-color);
+  --el-color-success: var(--base-success-color);
+  --el-color-info: var(--base-info-color);
+  --alarm-dialog-height: 500px;
+}
+
+/** 暗黑主题 */
+html.dark {
+  --menu-background: var(--el-bg-color-overlay);
+  --menu-text: #fff;
+  --menu-active-text: var(--el-menu-active-color);
+  --menu-hover: rgb(0 0 0 / 20%);
+  --sidebar-logo-background: rgb(0 0 0 / 20%);
+  --el-fill-color-blank: #1c2b3c;
+}
+
+$menu-background: var(--menu-background); // 菜单背景色
+$menu-text: var(--menu-text); // 菜单文字颜色
+$menu-active-text: var(--menu-active-text); // 菜单激活文字颜色
+$menu-hover: var(--menu-hover); // 菜单悬停背景色
+$sidebar-logo-background: var(--sidebar-logo-background); // 侧边栏 Logo 背景色
+
+$sidebar-width: 210px; // 侧边栏宽度
+$sidebar-width-collapsed: 54px; // 侧边栏收缩宽度
+$navbar-height: 50px; // 导航栏高度
+$tags-view-height: 34px; // TagsView 高度

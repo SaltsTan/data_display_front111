@@ -1,0 +1,288 @@
+/* form 组件 */
+.el-form {
+  .el-form-item__label {
+    color: var(--el-text-color-primary);
+  }
+}
+
+/* input 组件 */
+.el-input {
+  --el-text-color-regular: var(--text-color);
+  --el-disabled-border-color: var(--el-border-color);
+
+  .el-input__wrapper {
+    background-color: transparent !important;
+  }
+}
+
+/* select 组件 */
+.el-select {
+  --el-text-color-regular: var(--text-color);
+  --el-select-disabled-border: var(--el-border-color) !important;
+
+  .el-select__wrapper {
+    background-color: transparent !important;
+  }
+}
+
+.el-text {
+  color: var(--el-text-color-primary);
+}
+
+/* tree 组件 */
+.el-tree {
+  background-color: transparent !important;
+  --el-text-color-regular: var(--el-text-color-primary) !important;
+
+  .el-tree-node {
+    &:focus {
+      .el-tree-node__content {
+        background-color: transparent;
+      }
+    }
+
+    .el-tree-node__content {
+      &:hover {
+        color: var(--el-color-primary) !important;
+        background-color: var(--base-color-dark) !important;
+
+        .el-text {
+          --el-text-color: var(--el-color-primary);
+        }
+      }
+    }
+
+    &.is-current {
+      > .el-tree-node__content {
+        color: var(--el-color-primary) !important;
+        background-color: var(--base-color-dark) !important;
+
+        .el-text {
+          --el-text-color: var(--el-color-primary);
+        }
+      }
+    }
+  }
+}
+
+/* popper 组件 */
+.el-popper {
+  --el-text-color-regular: var(--text-color);
+  --el-border-color-light: var(--el-border-color); // 边框颜色
+  --el-bg-color-overlay: var(--base-color-dark); // 小箭头颜色
+  color: var(--text-color) !important;
+  background-color: var(--base-color-dark) !important;
+
+  .el-select-dropdown__item {
+    &.is-hovering {
+      color: var(--el-color-primary) !important;
+      background-color: var(--base-color) !important;
+    }
+  }
+
+  /* 日期选择器 */
+  &.el-picker__popper {
+    --el-datepicker-border-color: var(--el-border-color) !important;
+    --el-border-color-lighter: var(--el-border-color);
+  }
+
+  /* 文字提示组件 */
+  &.el-tooltip {
+    border-color: var(--el-border-color) !important;
+
+    .el-popper__arrow::before {
+      background-color: var(--base-color-dark) !important;
+      border-color: var(--el-border-color) !important;
+    }
+  }
+}
+
+/* 下拉菜单 */
+.el-dropdown__popper {
+  --el-dropdown-menuItem-hover-fill: var(--base-color) !important;
+
+  .el-dropdown-menu__item--divided {
+    border-color: var(--el-border-color) !important;
+  }
+}
+
+/* dialog 组件 */
+.el-dialog {
+  --el-dialog-bg-color: var(--base-color) !important;
+
+  .el-dialog__header {
+    .el-dialog__title {
+      --el-text-color-primary: var(--el-color-primary);
+    }
+  }
+}
+
+.el-cascader__dropdown {
+  .el-cascader-node:not(.is-disabled):focus,
+  .el-cascader-node:not(.is-disabled):hover {
+    background-color: var(--base-color) !important;
+  }
+
+  .el-cascader-node.is-active {
+    background-color: var(--base-color) !important;
+  }
+}
+
+/* radio 组件 */
+.el-radio {
+  .el-radio__inner {
+    background-color: transparent !important;
+  }
+
+  .el-radio__label {
+    color: var(--el-text-color-primary);
+  }
+}
+
+/* pagination 分页 */
+.el-pagination {
+  --el-pagination-bg-color: transparent !important;
+  --el-pagination-button-disabled-bg-color: transparent !important;
+  --el-text-color-regular: var(--el-text-color-primary) !important;
+
+  .el-pager {
+    li.is-active,
+    li:hover,
+    li:focus {
+      background-color: var(--base-color);
+    }
+  }
+}
+
+/* table 组件 */
+.el-table {
+  --el-table-row-hover-bg-color: var(--base-color-light) !important;
+  --el-table-text-color: var(--el-text-color-primary) !important;
+  --el-table-tr-bg-color: var(--base-color) !important;
+  --el-table-border-color: var(--el-border-color) !important;
+  --el-table-header-bg-color: var(--base-color-light) !important;
+  --el-table-header-text-color: var(--text-color) !important;
+  --el-table-bg-color: var(--base-color) !important;
+  --el-table-expanded-cell-bg-color: transparent !important;
+
+  .el-table__body {
+    .el-table__row {
+      &:nth-child(2n) {
+        .el-table__cell {
+          background-color: var(--base-color-dark);
+        }
+      }
+
+      &:hover {
+        .el-table__cell {
+          background-color: var(--el-table-row-hover-bg-color) !important;
+        }
+      }
+
+      .action-column {
+        .el-button {
+          padding: 5px 10px;
+          font-size: 16px;
+          color: var(--el-text-color-primary);
+
+          &.is-disabled {
+            color: var(--el-button-disabled-text-color);
+          }
+
+          &:not(.is-disabled):hover {
+            color: var(--el-color-white);
+            background-color: var(--el-color-primary) !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* checkbox 组件 */
+.el-checkbox-group {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.el-checkbox {
+  --el-checkbox-text-color: var(--el-text-color-primary) !important;
+  --el-checkbox-bg-color: transparent !important;
+  --el-checkbox-input-border: 1px solid var(--el-text-color-primary) !important;
+  --el-checkbox-disabled-input-fill: var(--el-text-color-primary) !important;
+}
+
+/* el-date-editor 组件 */
+.el-date-editor {
+  --el-input-bg-color: transparent !important;
+  --el-text-color-regular: var(--text-color) !important;
+}
+
+.el-date-range-picker {
+  --el-datepicker-inrange-bg-color: var(--base-color-light) !important;
+  --el-datepicker-inrange-hover-bg-color: var(--base-color-light) !important;
+}
+
+/* divider 组件 */
+.el-divider {
+  .el-divider__text {
+    --el-bg-color: var(--base-color) !important;
+  }
+}
+
+/* input 组件 */
+.el-textarea {
+  --el-text-color-regular: var(--text-color);
+
+  .el-textarea__inner {
+    background-color: transparent !important;
+  }
+}
+
+.el-input-number {
+  --el-fill-color-light: var(--base-color-light);
+}
+
+.el-descriptions {
+  --el-descriptions-table-border: 1px solid var(--el-border-color) !important;
+  --el-descriptions-item-bordered-label-background: var(--base-color) !important;
+
+  .el-descriptions__label.el-descriptions__cell.is-bordered-label {
+    color: var(--el-text-color-primary);
+  }
+
+  .el-descriptions__content.el-descriptions__cell.is-bordered-content {
+    color: var(--el-text-color-primary);
+    background-color: var(--el-descriptions-item-bordered-label-background);
+  }
+}
+
+/* Drawer 抽屉 */
+.el-drawer {
+  --el-drawer-bg-color: var(--base-color) !important;
+}
+
+/**
+textarea输入框、数字输入框
+ */
+.el-textarea__inner {
+  box-shadow: 0 0 0 1px #2a3a53 inset !important;
+}
+
+.el-input-number.is-disabled .el-input-number__decrease,
+.el-input-number.is-disabled .el-input-number__increase {
+  border-color: transparent !important;
+}
+
+/**
+时间线组件
+ */
+.el-card.is-always-shadow {
+  background-color: transparent;
+  border-color: #2a3a53;
+}
+
+.el-radio-button__inner {
+  --el-button-bg-color: var(--text-color-dark);
+  --el-button-text-color: var(--text-color);
+}

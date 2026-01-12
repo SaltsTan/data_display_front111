@@ -1,0 +1,850 @@
+[0528 19:25:28.060][QLocalServer.cpp:379] TID 132424 [INFO] InitLogAndSDK(): dir path is C:/Program Files (x86)/DHPlayer
+[0528 19:25:28.060][QLocalServer.cpp:429] TID 132424 [INFO] Start(): Listening port from 8000
+[0528 19:25:28.061][HandleWnd.cpp:433] TID 132424 [INFO] GetExitListen(): i get exit processID 0, port = 8000
+[0528 19:25:28.063][QLocalServer.cpp:456] TID 132424 [INFO] Start(): Server listening on port 8000 ...
+[0528 19:26:13.783][HandleWnd.cpp:406] TID 132424 [INFO] GetChromeWnd(): i get chrome 0, processID = 132732, port = 50003
+[0528 19:26:13.788][HandleWnd.cpp:58] TID 132424 [INFO] GetParentProcessID(): GetProcessHandle res = 1,dwProcessId = 132732
+[0528 19:26:13.790][HandleWnd.cpp:64] TID 132424 [INFO] GetParentProcessID(): GetProcessHandle success,ParentProcessId = 124656
+[0528 19:26:13.791][HandleWnd.cpp:411] TID 132424 [INFO] GetChromeWnd(): i get chrome 9028A, nParentPid = 132732
+[0528 19:26:13.791][HandleWnd.cpp:418] TID 132424 [INFO] GetChromeWnd(): hwnd is [9028a], bPrint is [1]
+[0528 19:26:13.791][QLocalServer.cpp:96] TID 132424 [INFO] OnConnection(): socket=0000028C3D92E640 localPort=8000 peerPort=50003 hwnd=0x9028a
+[0528 19:26:13.792][QLocalServer.cpp:109] TID 132424 [INFO] OnConnection(): m_listClients size = 1.
+[0528 19:26:13.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:13.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.version","info":{"browserType":1,"hwnd":""},"session":0,"id":0}
+[0528 19:26:13.898][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:13.898][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.create","info":{"left":8,"top":150,"right":710,"bottom":652,"width":702,"height":502,"isCustomDivision":false,"num":1,"customDivision":null,"toolBar":1,"windowType":0,"clientAreaHeight":953,"clientAreaWidth":1920,"authority":false,"browserType":1},"session":0,"id":1}
+[0528 19:26:13.898][DHVideoPlayer.cpp:48] TID 132424 [INFO] DHVideoPlayer(): DHVideoPlayer Create.
+[0528 19:26:13.898][DHPlayer.cpp:26] TID 132424 [INFO] DHPlayer(): DHPlayer Create.
+[0528 19:26:13.898][QLoginManager.cpp:284] TID 132424 [INFO] SetCreateState(): m_iClientCount: 1
+[0528 19:26:14.001][Session.cpp:487] TID 132424 [INFO] CreateWnd(): DHPlayer = 1330927184, Session = 1330916064.
+[0528 19:26:14.001][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.create] cmd data:  {
+   "id" : 1,
+   "info" : {
+      "authority" : false,
+      "bottom" : 652,
+      "browserType" : 1,
+      "clientAreaHeight" : 953,
+      "clientAreaWidth" : 1920,
+      "customDivision" : null,
+      "height" : 502,
+      "hwnd" : 0,
+      "isCustomDivision" : false,
+      "left" : 8,
+      "num" : 1,
+      "right" : 710,
+      "toolBar" : 1,
+      "top" : 150,
+      "width" : 702,
+      "windowType" : 0
+   },
+   "method" : "window.create",
+   "session" : 0
+}
+[0528 19:26:14.001][DHVideoPlayer.cpp:873] TID 132424 [INFO] CreateWnd(): Current m_hWnd = 0.
+[0528 19:26:14.001][DHVideoPlayer.cpp:884] TID 132424 [INFO] CreateWnd(): bAuthorityCheck = 0.
+[0528 19:26:14.002][DBHelper.cpp:30] TID 132424 [ERR] Init(): CDBHelper::Init sqlite3_open faild iRet = 14
+[0528 19:26:14.206][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/PreviewLogical.dll.
+[0528 19:26:14.231][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/AudioTalkLogical.dll.
+[0528 19:26:14.254][TalkStream.cpp:43] TID 132424 [INFO] CTalkStream(): CTalkStreamInit
+[0528 19:26:14.255][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/PlaybackLogical.dll.
+[0528 19:26:14.306][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/DeviceFunctionLogical.dll.
+[0528 19:26:14.483][DownloadRecordWnd.cpp:38] TID 132424 [INFO] Init(): m_pDownload is NULL: [0]
+[0528 19:26:14.483][DownloadRecordWnd.cpp:44] TID 132424 [INFO] Init(): m_pRecordData is NULL: [0]
+[0528 19:26:14.483][WebVideoCtrl.cpp:659] TID 132424 [INFO] InitPlayerWnd(): Set device manager. is NULL: [0]
+[0528 19:26:14.743][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.create], msg is [{
+   "code" : 0,
+   "data" : {
+      "bRtsps" : false,
+      "hwnd" : 0
+   },
+   "id" : 1,
+   "method" : "window.create",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:26:14.743][PlayerWnd.cpp:138] TID 132424 [INFO] CreateExternal(): CreateExternal::m_eWndType is [0]
+[0528 19:26:15.516][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [], msg is [{
+   "info" : {
+      "dpi" : [ 1 ]
+   },
+   "method" : "window.osRatio"
+}
+]
+[0528 19:26:15.516][DHVideoPlayer.cpp:2919] TID 132424 [INFO] OnLogicalDotsPerInchChanged(): [window.osRatio] cmd data: {
+   "info" : {
+      "dpi" : [ 1 ]
+   },
+   "method" : "window.osRatio"
+}
+[0528 19:26:15.913][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.914][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.935][WebVideoCtrl.cpp:544] TID 132424 [INFO] showEvent(): m_pPlayerWnd geometry x is 0, y is 0
+[0528 19:26:15.939][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.939][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [702], height: [502]
+[0528 19:26:15.940][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.940][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.940][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.940][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.940][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.940][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.940][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.940][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.940][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.940][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.940][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.940][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.940][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.941][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.941][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.941][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.941][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.941][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"video.toolbar.showButton","info":{"space":15,"btns":["BTN_STREAM","BTN_VOICE","BTN_TALK","BTN_RECORD","BTN_PIC","BTN_ENLARGE","BTN_CLOSE"],"browserType":1,"hwnd":0},"session":0,"id":8}
+[0528 19:26:15.941][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [video.toolbar.showButton] cmd data:  {"method":"video.toolbar.showButton","info":{"space":15,"btns":["BTN_STREAM","BTN_VOICE","BTN_TALK","BTN_RECORD","BTN_PIC","BTN_ENLARGE","BTN_CLOSE"],"browserType":1,"hwnd":0},"session":0,"id":8}
+[0528 19:26:15.941][DHVideoPlayer.cpp:2970] TID 132424 [INFO] HandleUpdateVideoToolBar(): {
+   "browserType" : 1,
+   "btns" : [
+      "BTN_STREAM",
+      "BTN_VOICE",
+      "BTN_TALK",
+      "BTN_RECORD",
+      "BTN_PIC",
+      "BTN_ENLARGE",
+      "BTN_CLOSE"
+   ],
+   "hwnd" : 0,
+   "space" : 15
+}
+[0528 19:26:15.941][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [video.toolbar.showButton], msg is [{
+   "code" : 0,
+   "data" : null,
+   "success" : true
+}
+]
+[0528 19:26:15.941][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.941][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.enableDrag","info":{"enable":false,"browserType":1,"hwnd":0},"session":0,"id":9}
+[0528 19:26:15.941][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.enableDrag] cmd data:  {"method":"window.enableDrag","info":{"enable":false,"browserType":1,"hwnd":0},"session":0,"id":9}
+[0528 19:26:15.941][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.enableDrag], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 9,
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:26:15.941][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.941][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.logoutServer","info":{"browserType":1,"hwnd":0},"session":0,"id":10}
+[0528 19:26:15.941][QLocalServer.cpp:249] TID 132424 [INFO] HandleLogoutServer(): send message = {
+   "info" : {
+      "code" : 9,
+      "hwnd" : "0",
+      "success" : true
+   },
+   "method" : "window.logoutServer"
+}
+.
+[0528 19:26:15.941][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.941][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":11}
+[0528 19:26:15.941][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":11}
+[0528 19:26:15.941][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 11,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:26:15.942][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.942][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.942][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.942][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.942][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.942][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [702], height: [502]
+[0528 19:26:15.942][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.942][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.942][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.942][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.942][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.942][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [702], height: [502]
+[0528 19:26:15.942][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.942][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.942][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.942][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.942][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.942][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [702], height: [502]
+[0528 19:26:15.948][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.948][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.948][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.948][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.951][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.951][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.951][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.951][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.952][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.952][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [702], height: [502]
+[0528 19:26:15.952][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.952][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.952][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.952][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.952][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.952][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [702], height: [502]
+[0528 19:26:15.952][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.953][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:26:15.953][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:26:15.953][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 0, ptPage.y = 87
+[0528 19:26:15.953][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:15.953][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [702], height: [502]
+[0528 19:26:16.748][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:16.748][QLocalServer.cpp:209] TID 132424 [INFO] HandleLoginServer(): [window.loginServer] cmd data: host: 172.16.90.10, port is 443, username is system
+[0528 19:26:16.748][QLoginManager.cpp:132] TID 132424 [INFO] Login(): Send message to login current m_iLoginState = 3
+[0528 19:26:16.748][QLocalServer.cpp:223] TID 132424 [INFO] HandleLoginServer(): send message = {
+   "info" : {
+      "code" : 0,
+      "hwnd" : "0",
+      "success" : true
+   },
+   "method" : "window.loginServer"
+}
+.
+[0528 19:26:16.749][RestLogical.cpp:432] TID 141656 [INFO] CreateDPSDKHandle(): [DPSDK]Create DPSDK handle success. m_hRest = 0000028C4FA1B500
+[0528 19:26:18.264][RestLogicalImplICC.cpp:704] TID 141656 [INFO] GetClientVersion(): [DPSDK]GetClientVersion PSDKAPI_REQUEST is success, strClientVerision is 20042306151920
+[0528 19:26:18.305][DpsdkCore.cpp:414] TID 141656 [INFO] Login(): [DPSDK]Login success. IP = 172.16.90.10, port = 443, user name = system, userId = 1
+[0528 19:26:18.305][DpsdkManager.cpp:546] TID 141656 [INFO] Login(): [DPSDK]Add new user session. iSessionID = 1, ip = 172.16.90.10, port = 443, username = system,mac = 
+[0528 19:26:18.305][QLoginManager.cpp:180] TID 141656 [INFO] HandleLogin(): DPSDK_Login success. login ip = 172.16.90.10, port = 443, username = system, user sessionId = 1
+[0528 19:26:18.305][QLoginManager.cpp:186] TID 141656 [INFO] HandleLogin(): m_nSessionId: [1]
+[0528 19:26:18.305][QLocalServer.cpp:292] TID 129080 [INFO] NotifyLoginState(): enumState: [0], iResult: [0]
+[0528 19:26:18.305][DpsdkCore.cpp:3438] TID 136168 [INFO] HandleQueryEvoSCS(): [DPSDK]Deal With Sip Connect
+[0528 19:26:18.305][PlayerWnd.cpp:5665] TID 132424 [INFO] OnNotifyLoginState(): enumState: [0], iResult: [0]
+[0528 19:26:18.306][RestLogicalImplICC.cpp:721] TID 136168 [INFO] GetSipNum(): [DPSDK]Not Exist VIMS(sip) Server
+[0528 19:26:18.306][QLocalServer.cpp:166] TID 132424 [INFO] OnSendMessage(): m_pSocket = 0000028C3D92E640 send message = {
+   "info" : {
+      "result" : 0,
+      "success" : 0
+   },
+   "method" : "window.loginServer.notify"
+}
+.
+[0528 19:26:23.796][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:23.796][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:26:33.797][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:33.797][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:26:38.399][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:26:43.800][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:43.800][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:26:53.802][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:26:53.802][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:26:58.376][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:27:03.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:03.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:27:13.390][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:13.390][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":26}
+[0528 19:27:13.391][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":26}
+[0528 19:27:13.392][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 26,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:27:14.651][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:14.652][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:27:18.369][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:27:24.658][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.659][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:27:24.820][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.820][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":27}
+[0528 19:27:24.830][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":27}
+[0528 19:27:24.831][WebVideoCtrl.cpp:544] TID 132424 [INFO] showEvent(): m_pPlayerWnd geometry x is 0, y is 0
+[0528 19:27:24.840][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 27,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:27:24.847][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.847][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.848][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.848][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.855][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.855][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:24.856][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.857][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.857][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.857][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.857][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.857][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:24.857][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.857][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.857][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.857][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.857][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.857][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:24.857][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.857][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.857][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.857][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.858][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.858][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:24.858][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.858][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.858][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.858][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.858][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.858][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.858][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.858][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.858][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.858][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:24.858][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.858][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.858][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.859][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.859][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.859][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:24.859][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.859][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:24.860][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:24.860][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:24.860][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:24.860][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:33.805][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:33.805][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:27:38.386][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:27:43.798][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:43.798][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:27:49.403][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:49.404][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"browserFocusBlur","info":{"show":true,"focus":true,"browserType":1,"hwnd":0},"session":0,"id":43}
+[0528 19:27:51.935][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:51.935][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":44}
+[0528 19:27:51.952][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":44}
+[0528 19:27:51.954][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 44,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:27:54.152][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.152][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":45}
+[0528 19:27:54.165][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":45}
+[0528 19:27:54.166][WebVideoCtrl.cpp:544] TID 132424 [INFO] showEvent(): m_pPlayerWnd geometry x is 0, y is 0
+[0528 19:27:54.174][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 45,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:27:54.174][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.174][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:27:54.182][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.182][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:54.182][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:54.182][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:54.183][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.183][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:54.183][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:54.183][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:54.184][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.184][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:54.184][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.184][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:54.184][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:54.184][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:54.184][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.184][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:54.184][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.185][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:54.185][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:54.185][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:54.185][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:54.185][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:55.627][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:55.627][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":53}
+[0528 19:27:55.637][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":53}
+[0528 19:27:55.640][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 53,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:27:56.256][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.256][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":54}
+[0528 19:27:56.265][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":54}
+[0528 19:27:56.265][WebVideoCtrl.cpp:544] TID 132424 [INFO] showEvent(): m_pPlayerWnd geometry x is 0, y is 0
+[0528 19:27:56.266][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 54,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:27:56.272][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.272][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:56.272][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:56.272][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:56.279][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.279][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:56.279][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:56.279][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:56.279][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.279][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:56.279][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.279][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:56.280][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:56.280][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:56.280][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.280][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:56.280][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.280][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:27:56.280][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:27:56.280][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 601, ptPage.y = 228
+[0528 19:27:56.280][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:27:56.280][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:27:58.375][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:28:03.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:28:03.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:28:13.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:28:13.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:28:18.385][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:28:23.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:28:23.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:28:33.801][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:28:33.802][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:28:38.377][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:28:43.798][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:28:43.798][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:28:53.805][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:28:53.805][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:28:58.381][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:29:03.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:03.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:29:13.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:13.796][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:29:18.377][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:29:23.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:23.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:29:32.370][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:32.370][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:32.370][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:32.371][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:32.387][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:32.388][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:32.388][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:32.388][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:32.388][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:32.389][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:32.389][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:32.389][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:32.389][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:32.389][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:32.389][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:32.389][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:32.389][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:32.389][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:32.389][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:32.389][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:32.389][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:32.389][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:33.803][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:33.803][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:29:38.365][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:29:41.402][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:41.402][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"browserFocusBlur","info":{"show":true,"focus":true,"browserType":1,"hwnd":0},"session":0,"id":69}
+[0528 19:29:43.798][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:43.798][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:29:50.360][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:50.360][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"browserFocusBlur","info":{"show":true,"focus":true,"browserType":1,"hwnd":0},"session":0,"id":70}
+[0528 19:29:51.474][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.474][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.destroy","info":{"hwnd":0,"isRefresh":false,"browserType":1},"session":0,"id":71}
+[0528 19:29:51.474][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.destroy] cmd data:  {"method":"window.destroy","info":{"hwnd":0,"isRefresh":false,"browserType":1},"session":0,"id":71}
+[0528 19:29:51.474][PlayerWnd.cpp:5314] TID 132424 [INFO] GetTimeSeed(): GetTimeSeed
+[0528 19:29:51.515][DHPlayer.cpp:33] TID 132424 [INFO] ~DHPlayer(): DHPlayer Destroy.
+[0528 19:29:51.515][QLoginManager.cpp:284] TID 132424 [INFO] SetCreateState(): m_iClientCount: 0
+[0528 19:29:51.518][DHVideoPlayer.cpp:67] TID 132424 [INFO] ~DHVideoPlayer(): DHVideoPlayer Destroy.
+[0528 19:29:51.539][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.539][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.create","info":{"left":8,"top":171,"right":708,"bottom":673,"width":700,"height":502,"isCustomDivision":false,"num":1,"customDivision":null,"toolBar":1,"windowType":0,"clientAreaHeight":765,"clientAreaWidth":929,"authority":false,"browserType":1},"session":0,"id":72}
+[0528 19:29:51.540][DHVideoPlayer.cpp:48] TID 132424 [INFO] DHVideoPlayer(): DHVideoPlayer Create.
+[0528 19:29:51.540][DHPlayer.cpp:26] TID 132424 [INFO] DHPlayer(): DHPlayer Create.
+[0528 19:29:51.540][QLoginManager.cpp:284] TID 132424 [INFO] SetCreateState(): m_iClientCount: 1
+[0528 19:29:51.557][Session.cpp:487] TID 132424 [INFO] CreateWnd(): DHPlayer = 1336293248, Session = 1330916064.
+[0528 19:29:51.557][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.create] cmd data:  {
+   "id" : 72,
+   "info" : {
+      "authority" : false,
+      "bottom" : 673,
+      "browserType" : 1,
+      "clientAreaHeight" : 765,
+      "clientAreaWidth" : 929,
+      "customDivision" : null,
+      "height" : 502,
+      "hwnd" : 1,
+      "isCustomDivision" : false,
+      "left" : 8,
+      "num" : 1,
+      "right" : 708,
+      "toolBar" : 1,
+      "top" : 171,
+      "width" : 700,
+      "windowType" : 0
+   },
+   "method" : "window.create",
+   "session" : 0
+}
+[0528 19:29:51.557][DHVideoPlayer.cpp:873] TID 132424 [INFO] CreateWnd(): Current m_hWnd = 1.
+[0528 19:29:51.557][DHVideoPlayer.cpp:884] TID 132424 [INFO] CreateWnd(): bAuthorityCheck = 0.
+[0528 19:29:51.558][DBHelper.cpp:30] TID 132424 [ERR] Init(): CDBHelper::Init sqlite3_open faild iRet = 14
+[0528 19:29:51.574][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/PreviewLogical.dll.
+[0528 19:29:51.574][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/AudioTalkLogical.dll.
+[0528 19:29:51.574][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/PlaybackLogical.dll.
+[0528 19:29:51.574][WebVideoCtrl.cpp:125] TID 132424 [INFO] GetLogicalPluginAPI(): strPluginPath = C:/Program Files (x86)/DHPlayer/DeviceFunctionLogical.dll.
+[0528 19:29:51.597][DownloadRecordWnd.cpp:38] TID 132424 [INFO] Init(): m_pDownload is NULL: [0]
+[0528 19:29:51.597][DownloadRecordWnd.cpp:44] TID 132424 [INFO] Init(): m_pRecordData is NULL: [0]
+[0528 19:29:51.597][WebVideoCtrl.cpp:659] TID 132424 [INFO] InitPlayerWnd(): Set device manager. is NULL: [0]
+[0528 19:29:51.601][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.create], msg is [{
+   "code" : 0,
+   "data" : {
+      "bRtsps" : false,
+      "hwnd" : 1
+   },
+   "id" : 72,
+   "method" : "window.create",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:29:51.601][PlayerWnd.cpp:138] TID 132424 [INFO] CreateExternal(): CreateExternal::m_eWndType is [0]
+[0528 19:29:51.756][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [], msg is [{
+   "info" : {
+      "dpi" : [ 1 ]
+   },
+   "method" : "window.osRatio"
+}
+]
+[0528 19:29:51.756][DHVideoPlayer.cpp:2919] TID 132424 [INFO] OnLogicalDotsPerInchChanged(): [window.osRatio] cmd data: {
+   "info" : {
+      "dpi" : [ 1 ]
+   },
+   "method" : "window.osRatio"
+}
+[0528 19:29:51.838][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.838][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.849][WebVideoCtrl.cpp:544] TID 132424 [INFO] showEvent(): m_pPlayerWnd geometry x is 0, y is 0
+[0528 19:29:51.859][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.859][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:51.863][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.863][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.863][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.864][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.864][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.864][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.864][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.864][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.865][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.865][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.865][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.865][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.865][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.865][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.865][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.865][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.865][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.865][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"video.toolbar.showButton","info":{"space":15,"btns":["BTN_STREAM","BTN_VOICE","BTN_TALK","BTN_RECORD","BTN_PIC","BTN_ENLARGE","BTN_CLOSE"],"browserType":1,"hwnd":1},"session":0,"id":79}
+[0528 19:29:51.865][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [video.toolbar.showButton] cmd data:  {"method":"video.toolbar.showButton","info":{"space":15,"btns":["BTN_STREAM","BTN_VOICE","BTN_TALK","BTN_RECORD","BTN_PIC","BTN_ENLARGE","BTN_CLOSE"],"browserType":1,"hwnd":1},"session":0,"id":79}
+[0528 19:29:51.865][DHVideoPlayer.cpp:2970] TID 132424 [INFO] HandleUpdateVideoToolBar(): {
+   "browserType" : 1,
+   "btns" : [
+      "BTN_STREAM",
+      "BTN_VOICE",
+      "BTN_TALK",
+      "BTN_RECORD",
+      "BTN_PIC",
+      "BTN_ENLARGE",
+      "BTN_CLOSE"
+   ],
+   "hwnd" : 1,
+   "space" : 15
+}
+[0528 19:29:51.865][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [video.toolbar.showButton], msg is [{
+   "code" : 0,
+   "data" : null,
+   "success" : true
+}
+]
+[0528 19:29:51.865][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.865][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.enableDrag","info":{"enable":false,"browserType":1,"hwnd":1},"session":0,"id":80}
+[0528 19:29:51.865][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.enableDrag] cmd data:  {"method":"window.enableDrag","info":{"enable":false,"browserType":1,"hwnd":1},"session":0,"id":80}
+[0528 19:29:51.866][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.enableDrag], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 80,
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:29:51.866][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.866][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.getLoginState","info":{"browserType":1,"hwnd":1},"session":0,"id":81}
+[0528 19:29:51.866][QLocalServer.cpp:275] TID 132424 [INFO] HandleGetLoginState(): send message = {
+   "info" : {
+      "hwnd" : "1",
+      "state" : 1,
+      "success" : true
+   },
+   "method" : "window.getLoginState"
+}
+.
+[0528 19:29:51.866][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.866][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":1},"session":0,"id":82}
+[0528 19:29:51.866][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":1},"session":0,"id":82}
+[0528 19:29:51.866][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 82,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:29:51.866][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.866][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.866][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.866][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.866][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.866][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:51.866][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.866][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.866][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.866][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.866][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.867][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:51.867][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.867][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.867][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.867][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.867][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.867][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:51.878][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.878][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.878][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.878][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.878][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.878][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.879][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.879][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.879][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.879][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:51.879][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.879][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.879][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.879][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.879][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.879][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:51.879][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.879][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:51.879][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:51.879][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:51.880][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:51.880][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:53.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:53.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:29:54.800][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:54.800][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":96}
+[0528 19:29:54.800][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:54.800][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":1},"session":0,"id":97}
+[0528 19:29:54.802][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":1},"session":0,"id":97}
+[0528 19:29:54.803][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 97,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:29:56.389][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.389][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":0},"session":0,"id":98}
+[0528 19:29:56.389][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.390][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":1},"session":0,"id":99}
+[0528 19:29:56.405][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":true,"browserType":1,"hwnd":1},"session":0,"id":99}
+[0528 19:29:56.405][WebVideoCtrl.cpp:544] TID 132424 [INFO] showEvent(): m_pPlayerWnd geometry x is 0, y is 0
+[0528 19:29:56.414][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 99,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:29:56.423][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.423][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:56.423][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:56.423][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:56.432][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.432][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:56.432][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:56.433][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:56.433][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.433][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:56.433][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.433][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:56.433][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:56.433][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:56.433][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.433][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:56.433][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.433][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:29:56.433][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:29:56.433][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 201, ptPage.y = 210
+[0528 19:29:56.433][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:29:56.434][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:29:58.370][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:30:03.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:30:03.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:30:13.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:30:13.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:30:18.376][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:30:23.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:30:23.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:30:33.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:30:33.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:30:38.377][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:30:43.797][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:30:43.797][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:30:53.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:30:53.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:30:58.383][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:31:03.800][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:31:03.801][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:31:13.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:31:13.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:31:18.386][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:31:23.798][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:31:23.799][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:31:33.803][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:31:33.803][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:31:38.377][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:31:43.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:31:43.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:31:53.795][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:31:53.795][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:31:58.375][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:32:03.803][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:03.804][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:32:13.827][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:13.827][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:32:18.380][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:32:23.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:23.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:32:33.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:33.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:32:38.378][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:32:42.752][DHVideoPlayer.cpp:773] TID 132424 [INFO] OnSelectWnd(): {
+   "info" : {
+      "browserType" : 1,
+      "hwnd" : 1,
+      "wndIndex" : 0
+   },
+   "method" : "video.window.clicked",
+   "session" : 0
+}
+[0528 19:32:42.752][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [], msg is [{
+   "info" : {
+      "browserType" : 1,
+      "hwnd" : 1,
+      "wndIndex" : 0
+   },
+   "method" : "video.window.clicked",
+   "session" : 0
+}
+]
+[0528 19:32:43.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:43.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:32:44.347][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.349][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.349][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:32:44.350][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:32:44.350][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 24, ptPage.y = 196
+[0528 19:32:44.365][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.366][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.366][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.366][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.366][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.366][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.366][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.367][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:32:44.367][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:32:44.367][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 24, ptPage.y = 196
+[0528 19:32:44.367][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.367][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:32:44.368][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.368][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:32:44.368][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:32:44.368][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 24, ptPage.y = 196
+[0528 19:32:44.368][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.368][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:32:44.369][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.369][HandleWnd.cpp:220] TID 132424 [INFO] FindBrowser(): DHPlayerPosMove GetForegroundWindow szText is [Chrome_WidgetWin_1]
+[0528 19:32:44.369][HandleWnd.cpp:272] TID 132424 [INFO] FindFirstChrome(): get Chrome_RenderWidgetHostHWND = 0x9028a, Title = DHPlayer-工程化简易demo - Google Chrome
+[0528 19:32:44.369][Session.cpp:651] TID 132424 [INFO] ChangeWindow(): ptPage.x = 24, ptPage.y = 196
+[0528 19:32:44.369][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:44.369][Session.cpp:926] TID 132424 [INFO] HandleShieldWnd(): --pwRect left: [0], top: [0], width: [700], height: [502]
+[0528 19:32:53.796][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:32:53.797][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:32:58.378][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:33:03.802][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:03.802][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:33:13.797][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:13.797][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:33:18.386][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:33:23.794][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:23.794][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:33:29.724][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:29.724][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":0},"session":0,"id":121}
+[0528 19:33:29.724][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:29.724][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":1},"session":0,"id":122}
+[0528 19:33:29.743][DHVideoPlayer.cpp:103] TID 132424 [INFO] MainCall(): [window.show] cmd data:  {"method":"window.show","info":{"show":false,"browserType":1,"hwnd":1},"session":0,"id":122}
+[0528 19:33:29.745][DHPlayer.cpp:62] TID 132424 [INFO] DealCallback(): DHPlayerToWeb cmd is [window.show], msg is [{
+   "code" : 0,
+   "data" : null,
+   "id" : 122,
+   "method" : "window.show",
+   "session" : 0,
+   "success" : true
+}
+]
+[0528 19:33:34.665][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:34.665][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:33:38.374][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:33:44.667][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:44.667][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:33:54.656][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:33:54.656][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:33:58.378][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:34:04.658][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:34:04.658][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:34:14.667][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:34:14.667][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:34:18.368][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:34:24.657][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:34:24.657][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
+[0528 19:34:38.360][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:34:58.380][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:35:18.385][DpsdkCore.cpp:1919] TID 136168 [INFO] BRMHeartbeat(): [DPSDK]BRM Heartbeat user/keepalive success!
+[0528 19:35:18.659][QLocalServer.cpp:115] TID 132424 [INFO] OnMessage(): webSocket = 0000028C3D92E640 
+[0528 19:35:18.659][QLocalServer.cpp:126] TID 132424 [INFO] OnMessage(): socket=0000028C3D92E640 Receive: {"method":"common.heartbeat","info":{}}
