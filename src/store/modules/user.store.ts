@@ -54,13 +54,19 @@ export const useUserStore = defineStore("user", () => {
   function logout() {
     return new Promise<void>((resolve, reject) => {
       logoutApi()
-        .then(async () => {
-          await resetStore();
-          location.reload();
+        .then(() => {
           resolve();
         })
         .catch((error) => {
-          reject(error);
+          // 即使接口报错，也要继续执行后续的清除逻辑
+          console.warn("退出登录接口调用失败，强制清除本地缓存", error);
+          resolve(); // 这里改为 resolve，让外部认为退出动作已完成
+        })
+        .finally(async () => {
+          // 核心修改：无论成功失败，必须执行 resetStore
+          await resetStore();
+          // 可选：根据需要决定是否要刷新页面，通常建议跳转到登录页即可，不需要 reload
+          // location.reload();
         });
     });
   }
