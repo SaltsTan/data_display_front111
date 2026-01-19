@@ -45,7 +45,8 @@
       <div class="selector-right">
         <el-button type="success" @click="setDefaultTime">设置默认时间</el-button>
         <el-button type="success" @click="visible = true">设置平均条数</el-button>
-        <el-button type="success" @click="toggleAutoRotate">{{ isAutoRotate ? "停止旋转" : "开始旋转" }}</el-button>
+        <el-button type="warning" @click="cFactorVisible = true">设置光缆系数</el-button>
+<!--        <el-button type="success" @click="toggleAutoRotate">{{ isAutoRotate ? "停止旋转" : "开始旋转" }}</el-button>-->
         <!-- <el-button type="info" @click="resetView">重置视角</el-button> -->
       </div>
     </div>
@@ -95,6 +96,29 @@
       <template #footer class="dialog-footer">
         <el-button type="primary" @click="setCountFunc">设置平均条数</el-button>
         <el-button @click="visible = false">取消</el-button>
+      </template>
+    </el-dialog>
+    <el-dialog v-model="cFactorVisible" title="设置光缆系数" width="30%">
+      <el-form ref="cFactorFormRef" :model="cFactorForm" :rules="cFactorRules" label-width="120px">
+        <el-form-item label="系数数值" prop="value">
+          <el-input-number
+            v-model="cFactorForm.value"
+            :precision="4"
+            :step="0.001"
+            placeholder="请输入C_FACTOR"
+            style="width: 100%"
+          />
+        </el-form-item>
+        <div style="margin-left: 120px; color: #999; font-size: 12px; line-height: 1.5;">
+          <p>说明：该系数用于将波长变化量转换为曲率。</p>
+          <p>默认值：-0.05</p>
+        </div>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="saveCFactorFunc">保存并应用</el-button>
+          <el-button @click="cFactorVisible = false">取消</el-button>
+        </div>
       </template>
     </el-dialog>
   </div>
@@ -152,6 +176,17 @@ const SENSOR_SPACING = 1; // 传感器间距 1米 [cite: 71]
 // C_factor 需要根据实际光缆参数计算，这里仅作示例结构
 // C_factor = -1 / (lambda_B * (1-Pe) * eta * y_neutral)
 const C_FACTOR = -0.05;
+const cFactorVisible = ref(false); // 控制弹窗显示
+const cFactorForm = ref({
+  value: -0.05 // 默认值
+});
+
+// C_FACTOR 的校验规则
+const cFactorRules = ref({
+  value: [
+    { required: true, message: "请输入C_FACTOR值", trigger: "blur" }
+  ]
+});
 let updateTimer: number | null = null;// 数据更新的定时器
 let idleTimer: number | null = null;// 检测闲置的定时器
 const IDLE_TIMEOUT = 10000;// 设置闲置时间阈值（例如 10秒 无操作则开始刷新）
@@ -194,7 +229,21 @@ const setDefaultTime = async () => {
   ElMessage.success("默认时间设置成功");
 };
 
+// 保存 C_FACTOR 的函数
+const saveCFactorFunc = () => {
+  // 1. 保存到本地存储 (永久保存)
+  localStorage.setItem('app_c_factor', cFactorForm.value.value.toString());
 
+  // 2. 关闭弹窗并提示
+  cFactorVisible.value = false;
+  ElMessage.success("C_FACTOR 设置成功");
+
+  // 3. 如果当前已有数据，立即重新计算并刷新图表
+  if (timeData1.value.length && timeData2.value.length) {
+    console.log("参数改变，重新计算形变...");
+    calculateWavelengthDifference();
+  }
+};
 // 更新Z轴范围设置
 const updateZAxisRange = () => {
   if (selectedTime1.value && selectedTime2.value) {
@@ -522,6 +571,8 @@ const calculateWavelengthDifference = () => {
       const w2 = Number(wavelengths2[idx]) || 0;
       rawDiffs.push(w2 - w1);
     });
+    // --- 使用配置的值 ---
+    const currentCFactor = cFactorForm.value.value; // 获取当前设置的值
 
     // ---  算法实现开始 ---
     // Step A: 局部高通滤波
@@ -529,7 +580,7 @@ const calculateWavelengthDifference = () => {
     const relativeDiffs = rawDiffs.map((val, i) => val - localTrend[i]);
 
     // Step B: 转换为相对曲率
-    const curvatures = relativeDiffs.map(d => d * C_FACTOR);
+    const curvatures = relativeDiffs.map(d => d * currentCFactor);
 
     // Step C: 双重积分
     const thetas = cumtrapz(curvatures, SENSOR_SPACING); // 第一次积分得角度
@@ -1330,22 +1381,6 @@ const renderChart = (data) => {
         color: channelColors[channel] || "#ffffff", // 可以复用颜色，也可以用虚线区分
         type: 'dashed' // 用虚线区分形变
       }
-    },{
-      type: "scatter3D",
-      name: '形变',
-      data: deformData,
-      symbolSize: 6,
-      itemStyle: {
-        opacity: 0.8,
-      },
-      emphasis: {
-        itemStyle: {
-          opacity: 1,
-          borderWidth: 2,
-          borderColor: "#fff",
-          color: channelColors[channel] || "#ffffff",
-        },
-      },
     });
   });
   // 将映射关系存储到全局变量中供高亮函数使用
@@ -1681,6 +1716,11 @@ onMounted(async () => {
   getCount().then((res) => {
     form.value.count = res;
   });
+  // 读取 C_FACTOR
+  const savedCFactor = localStorage.getItem('app_c_factor');
+  if (savedCFactor) {
+    cFactorForm.value.value = parseFloat(savedCFactor);
+  }
   // 加载传感器数据（默认加载25号排体）
   await onRowBodyChange(selectedRowBody.value);
 
