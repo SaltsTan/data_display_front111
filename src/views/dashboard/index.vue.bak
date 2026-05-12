@@ -45,7 +45,9 @@
       <div class="selector-right">
         <el-button type="success" @click="setDefaultTime">设置默认时间</el-button>
         <el-button type="success" @click="visible = true">设置平均条数</el-button>
-        <el-button type="success" @click="toggleAutoRotate">{{ isAutoRotate ? "停止旋转" : "开始旋转" }}</el-button>
+        <el-button type="primary" @click="exportData">导出数据</el-button>
+<!--        <el-button type="warning" @click="cFactorVisible = true">设置光缆系数</el-button>-->
+<!--        <el-button type="success" @click="toggleAutoRotate">{{ isAutoRotate ? "停止旋转" : "开始旋转" }}</el-button>-->
         <!-- <el-button type="info" @click="resetView">重置视角</el-button> -->
       </div>
     </div>
@@ -104,19 +106,16 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import * as echarts from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
-import { VisualMapComponent, TooltipComponent, TitleComponent } from "echarts/components";
-import { timeQuery, datqQuery, getDefaultTime, updateDefaultTime, setCount, getCount } from "@/api/data";
+import { VisualMapComponent, TooltipComponent, TitleComponent,LegendComponent} from "echarts/components";
+import { datqQuery, getDefaultTime, updateDefaultTime, setCount, getCount,getFactorValue,updateFactor } from "@/api/data";
 import "echarts-gl";
-import useECharts from "@/hooks/useEcharts";
-import { max, min, range } from "lodash-es";
-import setCountModal from "@/views/dashboard/components/setCountModal.vue";
 import dayjs from "dayjs";
+import * as XLSX from "xlsx";
 // 注册必要的组件
-echarts.use([CanvasRenderer, VisualMapComponent, TooltipComponent, TitleComponent]);
+echarts.use([CanvasRenderer, VisualMapComponent, TooltipComponent, TitleComponent, LegendComponent]);
 
 const chart3dRef = ref<HTMLElement | null>(null);
 let chartInstance: echarts.ECharts | null = null;
-let timer: number | null = null;
 const isAutoRotate = ref(false);
 const xRange = ref([0, 230]);
 const yRange = ref([0, 35]);
@@ -128,7 +127,6 @@ let sensorData = ref(null); // 存储当前选中排体数据
 const totalSensorCount = ref(0);
 let hoveredChannel = ref(null); // 当前悬停的通道
 // 设置平均条数弹窗相关数据
-const setCountModalVisible = ref(false);
 
 // 排体选择器相关数据
 const selectedRowBody = ref("25");
@@ -140,15 +138,28 @@ const diffData = ref([]);
 // 时间选择器相关数据
 const timeOptions1 = ref<string[]>([]);
 const timeOptions2 = ref<string[]>([]);
-const timeLoading1 = ref(false);
-const timeLoading2 = ref(false);
 const hasMoreTime1 = ref(true);
 const hasMoreTime2 = ref(true);
 const timePage1 = ref(1);
 const timePage2 = ref(1);
-const timePageSize = ref(10000);
 const zTitle = ref("波长");
 
+// 定义常数 (根据实际情况调整)
+const FILTER_WINDOW = 30; // 滤波窗口大小，建议30m [cite: 93]
+const SENSOR_SPACING = 1; // 传感器间距 1米 [cite: 71]
+// C_factor 需要根据实际光缆参数计算，这里仅作示例结构
+// C_factor = -1 / (lambda_B * (1-Pe) * eta * y_neutral)
+const C_FACTOR = -0.05;
+const cFactorVisible = ref(false); // 控制弹窗显示
+const deformSelected=ref(true);
+const cFactorForm = ref({
+  value: -0.05 // 默认值
+});
+
+let updateTimer: number | null = null;// 数据更新的定时器
+let idleTimer: number | null = null;// 检测闲置的定时器
+const IDLE_TIMEOUT = 10000;// 设置闲置时间阈值（例如 10秒 无操作则开始刷新）
+const UPDATE_INTERVAL = 30000;// 数据刷新的间隔（例如 30秒 刷新一次数据）
 // 存储查询到的数据
 const timeData1 = ref<any[]>([]);
 const timeData2 = ref<any[]>([]);
@@ -161,9 +172,6 @@ const rowBodyOptions = ref([
   { value: "23", label: "排体23号" },
   { value: "24", label: "排体24号" },
   { value: "25", label: "排体25号" },
-  // { value: '26', label: '25号温度缆' },
-  // { value: '26', label: '排体26号 - 双L型结构' },
-  // { value: '27', label: '排体27号 - 十字型结构' }
 ]);
 const visible = ref(false);
 const form = ref({
@@ -189,7 +197,6 @@ const setDefaultTime = async () => {
   await updateDefaultTime({ timeStr: selectedTime1.value, paitiNo: selectedRowBody.value });
   ElMessage.success("默认时间设置成功");
 };
-
 
 // 更新Z轴范围设置
 const updateZAxisRange = () => {
@@ -259,117 +266,69 @@ const onTimeChange1 = async (value: string) => {
     if (response) {
       timeData1.value = response;
       console.log("时间点1数据:", response);
-      if (selectedTime2.value) {
-        onTimeChange2(selectedTime2.value);
-      } else {
-        // 直接使用时间点1的数据更新3D图表
-        updateChartWithSingleTimeData(response);
-
-        // 更新Z轴范围设置
-        updateZAxisRange();
+      if (!selectedTime2.value) {
+        selectedTime2.value=dayjs().format('YYYY-MM-DD HH:mm:ss');
       }
+      onTimeChange2(selectedTime2.value);
     }
   } catch (error) {
     console.error("查询时间点1数据失败:", error);
   }
 };
 
-// 使用单个时间点数据更新3D图表
-const updateChartWithSingleTimeData = (records: any[]) => {
-  const channels = sensorData.value?.channels;
-  if (!channels) return;
-
-  // 创建通道数据映射
-  const channelDataMap = new Map();
-
-  // 处理返回的数据
-  records.forEach((item) => {
-    if (item.channel && item.wavelength) {
-      const wavelengths = item.wavelength.split("/").map((w) => parseFloat(w) * 1000);
-      console.log("wavelengths:", wavelengths);
-      channelDataMap.set(item.channel.toString(), wavelengths);
-    }
-  });
-
-  // 更新3D数据
-  const updatedData = [];
-
-  Object.keys(channels).forEach((channelName) => {
-    const channelNumber = channelName.replace("CH", "");
-    const channel = channels[channelName];
-    const coordinates = channel.coordinates;
-
-    const wavelengths = channelDataMap.get(channelNumber) || [];
-
-    coordinates.forEach((coord, pointIndex) => {
-      const wavelength = wavelengths[pointIndex] || 0;
-
-      updatedData.push({
-        value: [coord[0], coord[1], wavelength], // 使用波长值作为Z轴值
-        channel: channelName,
-        pointIndex: pointIndex,
-        wavelength: wavelength,
-      });
-    });
-  });
-
-  // 应用点位过滤
-  let filteredData = filterPointsByRowNumber(updatedData, selectedRowBody.value.replace(/[^0-9]/g, ""));
-
-  // 计算time2DiffData和time1DiffData的差值，使用26号排体坐标数据
-  if (time1DiffData.value.length && time2DiffData.value.length) {
-    calculateDiffDataDifference();
-
-    // 对选中排体的坐标Z轴数据减去diffData中对应点的Z轴数据
-    filteredData = subtractDiffDataFromCurrentData(filteredData);
+// 导出数据功能
+const exportData = () => {
+  if (!allData.value || allData.value.length === 0) {
+    ElMessage.warning("暂无数据可导出");
+    return;
   }
 
-  // // 更新全局数据并重新渲染图表
-  // allData.value = filteredData;
-  //
-  // // 动态计算并设置Z轴显示范围
-  // const zValues = filteredData.map((point) => Number(point.value[2]));
-  // const maxZ = Math.max(...zValues);
-  // const minZ = Math.min(...zValues);
-  //
-  // const dataRange = maxZ - minZ;
-  // const padding = dataRange * 0.1; // 添加10%的边距
-  // const minRange = minZ - padding;
-  // const maxRange = maxZ + padding;
-  //
-  // zRange.value = [Math.floor(minRange), Math.ceil(maxRange)];
-  // console.log("单时间点数据动态设置Z轴范围:", zRange.value);
-  // totalSensorCount.value = filteredData.length;
-  //
-  // // 更新坐标轴范围
-  // updateAxisRanges();
-  //
-  // // 重新渲染图表
-  // if (chartInstance) {
-  //   renderChart(filteredData);
-  // }
-  //
-  // console.log("单时间点数据更新完成，数据点数:", filteredData.length);
-  // 更新全局数据
-  allData.value = filteredData;
-  totalSensorCount.value = filteredData.length;
+  try {
+    // 1. 准备表头
+    const headerRow1 = [`选择排体：${selectedRowBody.value}`];
+    const headerRow2 = [
+      `选择时间点1：${selectedTime1.value}`,
+      "", // 空列
+      `选择时间点2：${selectedTime2.value}`
+    ];
+    // 根据模板：X轴对应河道方向，Y轴对应垂直河道方向
+    // 这里的标签是模板要求的文本，下面的数据映射会进行对应
+    const headerRow3 = ["河道方向：X轴（m）", "垂直河道方向：Y轴（m）", "应变：Z轴（με）", "形变：Z轴（mm）"];
 
-  // --- 修改开始: 使用智能范围计算 ---
-  // 计算基于众数的智能范围
-  const smartRange = calculateSmartZRange(filteredData);
-  zRange.value = smartRange;
+    // 2. 准备数据
+    const bodyRows = allData.value.map(item => {
+      // 在图表数据中：
+      // item.value[0] 是垂直河道方向 (Chart X)
+      // item.value[1] 是河道方向 (Chart Y)
+      // 模板要求第一列是"河道方向"，第二列是"垂直河道方向"
+      // 所以这里交换位置以匹配模板的表头
+      const riverDirection = item.value[1];
+      const verticalDirection = item.value[0];
+      const strain = item.value[2];
+      const deformation = item.deformation !== undefined ? item.deformation : "";
 
-  // 更新Slider的范围限制，给用户留出手动调整的空间 (例如扩大50%)
-  const rangeSpan = smartRange[1] - smartRange[0];
-  zSliderMin.value = Math.floor(smartRange[0] - rangeSpan * 0.5);
-  zSliderMax.value = Math.ceil(smartRange[1] + rangeSpan * 0.5);
-  // --- 修改结束 ---
+      return [riverDirection, verticalDirection, strain, deformation];
+    });
 
-  // 更新坐标轴范围 (这将触发 filterDataByRange 并渲染图表)
-  updateAxisRanges(); // 注意：这里可能需要手动调用一次 updateAxisRange('z') 来确保生效
-  updateAxisRange('z'); // 显式调用一次更新Z轴
+    // 3. 组合所有行
+    const wsData = [headerRow1, headerRow2, headerRow3, ...bodyRows];
 
-  console.log('单时间点数据更新完成，数据点数:', filteredData.length);
+    // 4. 创建工作表
+    const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+    // 5. 创建工作簿并添加工作表
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+
+    // 6. 导出文件
+    const filename = `${selectedRowBody.value}_导出数据_${dayjs().format('YYYYMMDD_HHmmss')}.xlsx`;
+    XLSX.writeFile(wb, filename);
+
+    ElMessage.success("导出成功");
+  } catch (error) {
+    console.error("导出失败:", error);
+    ElMessage.error("导出失败，请检查数据");
+  }
 };
 
 const onTimeChange2 = async (value: string) => {
@@ -407,8 +366,6 @@ const onTimeChange2 = async (value: string) => {
       // 计算微应变并更新3D图表
       calculateWavelengthDifference();
 
-      // 更新Z轴范围设置
-      updateZAxisRange();
     }
   } catch (error) {
     console.error("查询时间点2数据失败:", error);
@@ -418,58 +375,124 @@ const onTimeChange2 = async (value: string) => {
 // 计算微应变并更新3D图表
 // 根据排体配置过滤点位数据
 const filterPointsByRowNumber = (data, rowNumber) => {
-  // 定义各排体的截取规则
   const filterRules = {
-    "25": { minX: 20 }, // 25号排：截掉x坐标小于20的点位
-    "24": { minX: 20 }, // 24号排：截掉x坐标小于12的点位
-    "23": { minX: 20 }, // 24号排：截掉x坐标小于12的点位
-    "22": { minX: 20 }, // 22号排：截掉x坐标小于12的点位
-    "21": { minX: 30 }, // 21号排：截掉x坐标小于22的点位
-    "20": { minX: 25 }, // 20号排：截掉x坐标小于20的点位
-    "19": { minX: 25 }, // 19号排：截掉x坐标小于18的点位
-    "26": { minX: 56 }, // 26号排：截掉x坐标小于56的点位
+    "25": { minX: 20 },
+    // 针对 19-24 号排体，增加 cutEnds: 25，表示大U两端各额外截断 25 个点
+    "24": { minX: 20, cutEnds: 25 },
+    "23": { minX: 20, cutEnds: 25 },
+    "22": { minX: 20, cutEnds: 25 },
+    "21": { minX: 30, cutEnds: 25 },
+    "20": { minX: 25, cutEnds: 25 },
+    "19": { minX: 25, cutEnds: 25 },
+    "26": { minX: 56 },
   };
 
-  // 提取排体编号
   const rule = filterRules[rowNumber];
+  if (!rule) return data;
 
-  if (!rule) {
-    // 如果没有对应的过滤规则，返回原始数据
-    return data;
-  }
-
-  // 按通道分组数据
   const channelGroups = {};
   data.forEach((point) => {
-    if (!channelGroups[point.channel]) {
-      channelGroups[point.channel] = [];
-    }
+    if (!channelGroups[point.channel]) channelGroups[point.channel] = [];
     channelGroups[point.channel].push(point);
   });
 
-  // 对每个通道的点位进行过滤和重新排序
+  //去噪
+  Object.keys(channelGroups).forEach(ch => {
+    const points = channelGroups[ch];
+    points.sort((a, b) => a.pointIndex - b.pointIndex);
+
+    // 1. 提取数值序列
+    const rawDiffs = points.map(p => Number(p.value[2]));
+
+    // 2. 执行两级滤波
+    const despiked = medianFilter(rawDiffs, 5);      // 第一步：去野值
+    const cleaned = sgFilter(despiked, 21);          // 第二步：平滑去噪
+
+    // 3. 将去噪后的值回填
+    points.forEach((p, i) => {
+      p.value[2] = cleaned[i];
+    });
+  });
   const filteredData = [];
   Object.keys(channelGroups).forEach((channel) => {
     const channelPoints = channelGroups[channel];
 
-    // 过滤掉不符合条件的点位
-    const filteredPoints = channelPoints.filter((point) => {
-      return point.value[0] >= rule.minX;
+    // 1. 基础 MinX 过滤 (去除引入光缆)
+    const pointsAfterMinX = channelPoints.filter((point) => point.value[0] >= rule.minX);
+    pointsAfterMinX.sort((a, b) => a.pointIndex - b.pointIndex);
+
+    // 2. 形状拆分 (识别大U和小U)
+    // 逻辑：如果相邻点物理距离 > 5m，视为断开的形状
+    const shapes = [];
+    if (pointsAfterMinX.length > 0) {
+      let currentShape = [pointsAfterMinX[0]];
+      for (let i = 1; i < pointsAfterMinX.length; i++) {
+        const prev = pointsAfterMinX[i-1];
+        const curr = pointsAfterMinX[i];
+        const dist = Math.sqrt(Math.pow(prev.value[0]-curr.value[0], 2) + Math.pow(prev.value[1]-curr.value[1], 2));
+
+        if (dist > 5) {
+          shapes.push(currentShape);
+          currentShape = [];
+        }
+        currentShape.push(curr);
+      }
+      shapes.push(currentShape);
+    }
+
+    // 3. 执行额外截断 (针对大U，即 Shape 0)
+    if (rule.cutEnds && shapes.length > 0) {
+      // 优化：不再直接取 shapes[0]，而是找到点数最多的形状作为“大U”
+      // 也可以结合坐标判断，但点数最多通常是最准确的特征
+      let bigUIndex = 0;
+      let maxLen = 0;
+      shapes.forEach((shape, index) => {
+        if (shape.length > maxLen) {
+          maxLen = shape.length;
+          bigUIndex = index;
+        }
+      });
+
+      const bigU = shapes[bigUIndex];
+
+      // 确保点数足够截断 (25*2 = 50)
+      if (bigU.length > rule.cutEnds * 2) {
+        // 截去头部 25 个点和尾部 25 个点
+        const slicedBigU = bigU.slice(rule.cutEnds, bigU.length - rule.cutEnds);
+        shapes[bigUIndex] = slicedBigU;
+
+        // 记录大U截断后的起始X坐标，用于后续平移归零
+        // 需求：截取后的点位X坐标依然是从0开始
+        if (slicedBigU.length > 0) {
+          const startX = slicedBigU[0].value[0];
+          slicedBigU.forEach(p => {
+            // 标记特定的平移量，覆盖默认的 rule.minX
+            p._shiftX = startX;
+          });
+        }
+      } else {
+        // 如果点数不足，可能数据异常，这里选择清空该段
+        shapes[bigUIndex] = [];
+      }
+    }
+
+    // 4. 重组数据
+    const finalPoints = shapes.flat();
+
+    finalPoints.forEach((point, index) => {
+      point.pointIndex = index; // 重置索引，保证线条连续
+
+      // 如果有标记的平移量（大U），则使用标记值；否则使用默认的 minX（小U或其他）
+      const shift = point._shiftX !== undefined ? point._shiftX : rule.minX;
+      point.value[0] = Number(point.value[0]) - shift; // X轴平移归零
+
+      // 清理临时属性
+      delete point._shiftX;
     });
 
-    // 按原始顺序排序（根据pointIndex）
-    filteredPoints.sort((a, b) => a.pointIndex - b.pointIndex);
-
-    // 重新分配pointIndex以保持连续性
-    filteredPoints.forEach((point, index) => {
-      point.pointIndex = index;
-      point.value[0] = Number(point.value[0]) - rule.minX;
-    });
-
-    filteredData.push(...filteredPoints);
+    filteredData.push(...finalPoints);
   });
 
-  console.log(`${rowNumber} 点位过滤完成: 原始${data.length}个点位 -> 过滤后${filteredData.length}个点位`);
   return filteredData;
 };
 
@@ -479,7 +502,7 @@ const calculateWavelengthDifference = () => {
   const channels = sensorData.value?.channels;
   if (!channels) return;
 
-  // 创建通道数据映射
+  // 1. 创建数据映射
   const channelDataMap1 = new Map();
   const channelDataMap2 = new Map();
 
@@ -498,14 +521,12 @@ const calculateWavelengthDifference = () => {
     }
   });
 
-  // 计算差值并更新3D数据
-  const updatedData = [];
+  // 2. 生成初始数据 (Raw Difference)
+  const initialData = [];
 
   Object.keys(channels).forEach((channelName) => {
     const channelNumber = channelName.replace("CH", "");
-    const channel = channels[channelName];
-    const coordinates = channel.coordinates;
-
+    const coordinates = channels[channelName].coordinates;
     const wavelengths1 = channelDataMap1.get(channelNumber) || [];
     const wavelengths2 = channelDataMap2.get(channelNumber) || [];
 
@@ -514,8 +535,8 @@ const calculateWavelengthDifference = () => {
       const wavelength2 = Number(wavelengths2[pointIndex]) || 0;
       const difference = Number(wavelength2) - Number(wavelength1);
 
-      updatedData.push({
-        value: [coord[0], coord[1], difference],
+      initialData.push({
+        value: [coord[0], coord[1], difference], // 这里的 difference 是原始波长差
         channel: channelName,
         pointIndex: pointIndex,
         wavelength1: wavelength1,
@@ -525,67 +546,369 @@ const calculateWavelengthDifference = () => {
     });
   });
 
-  // 应用点位过滤
-  let filteredData = filterPointsByRowNumber(updatedData, selectedRowBody.value.replace(/[^0-9]/g, ""));
+  // 3. 应用点位过滤 (基于排体号截断X轴)
+  // 这一步会修改点的 value[0] (X坐标)，使其归零对齐
+  let filteredData = filterPointsByRowNumber(initialData, selectedRowBody.value.replace(/[^0-9]/g, ""));
 
-  // 计算time2DiffData和time1DiffData的差值，使用26号排体坐标数据
+  // 4. 温补/基准差值修正 (如果存在)
+  // 这一步会修改点的 value[2] (Z坐标/波长差)，减去基准值
   if (time1DiffData.value.length && time2DiffData.value.length) {
     calculateDiffDataDifference();
-
-    // 对选中排体的坐标Z轴数据减去diffData中对应点的Z轴数据
+    // filteredData 是对象数组的引用，这里返回的新数组包含了修正后的 value[2]
     filteredData = subtractDiffDataFromCurrentData(filteredData);
   }
+
+// --- 5. 形变计算 (3段式分段 + 反向积分) ---
+  const channelGroups = {};
+  filteredData.forEach(point => {
+    if (!channelGroups[point.channel]) channelGroups[point.channel] = [];
+    channelGroups[point.channel].push(point);
+  });
+
+  const currentCFactor = cFactorForm.value.value;
+  const splitTargetRows = ["19", "20", "21", "22", "23", "24"];
+  const currentRowNum = selectedRowBody.value.replace(/[^0-9]/g, "");
+  const shouldCheckSplit = splitTargetRows.includes(currentRowNum);
+
+  Object.keys(channelGroups).forEach(ch => {
+    const points = channelGroups[ch];
+    points.sort((a, b) => a.pointIndex - b.pointIndex);
+
+    const shapes = splitIntoShapes(points);
+
+    shapes.forEach((shapePoints, shapeIndex) => {
+      const strains = shapePoints.map(p => Number(p.value[2]));
+      let segmentDeformations = [];
+
+      // 检测两个拐点
+      let [corner1, corner2] = [-1, -1];
+      if (shouldCheckSplit) {
+        [corner1, corner2] = findCornerIndices(shapePoints);
+      }
+
+      // 如果找到两个拐点，则拆成3段
+      if (corner1 > 0 && corner2 > corner1) {
+        console.log(`通道 ${ch} (形状${shapeIndex+1}) 3段截断: ${corner1}, ${corner2}`);
+
+        // --- Part A: Start-Side (Start -> Corner1) ---
+        // 从 Start (固定端) 开始积分，初始形变 0
+        const strainsA = strains.slice(0, corner1 + 1);
+        const deformA = calculateDeformationSegment(strainsA, currentCFactor);
+
+        // --- Part B: Bottom (Corner1 -> Corner2) ---
+        // 底部独立积分
+        // 这一段两头都是自由的，或者说相对于Corner1有形变
+        // 策略1：独立计算，且以Corner1的形变(deformA末尾)为基准进行拼接
+        // 这样可以保证与 Start-Side 的连续性
+        const strainsB = strains.slice(corner1 + 1, corner2 + 1);
+        const deformB_raw = calculateDeformationSegment(strainsB, currentCFactor);
+        const offsetA = deformA[deformA.length - 1] || 0;
+        const deformB = deformB_raw.map(d => d + offsetA);
+
+        // --- Part C: End-Side (End -> Corner2) ---
+        // 从 End (固定端) 反向积分，初始形变 0
+        // 这样保证了 End 点的形变强制归零
+        const strainsC = strains.slice(corner2 + 1);
+
+        // 1. 反转数据顺序：变为 [End ... Corner2+1]
+        const strainsC_Reversed = [...strainsC].reverse();
+
+        // 2. 积分计算 (此时起点是End，初始值为0)
+        const deformC_Reversed = calculateDeformationSegment(strainsC_Reversed, currentCFactor);
+        // 3. 将结果反转回原始顺序 [Corner2+1 ... End]
+        let deformC = deformC_Reversed.reverse();
+        // --- 线性去趋势分布算法 (Linear Detrending Distribution) ---
+        // 目的：消除 Part B (Bottom) 和 Part C (End-Side) 连接处的累积误差断点
+        // 策略：引入权重系数 W，距离岸边越远，修正力度越大。误差 δ 均匀分摊给左右两端。
+
+        // 1. 构建左侧整体曲线 (Start -> Corner1 -> Corner2)
+        // deformA 是 Start-Side, deformB 是 Bottom (已拼接 offsetA)
+        let deformLeft = [...deformA, ...deformB];
+        if (deformLeft.length > 0 && deformC.length > 0) {
+          // 2. 计算连接处的差值 (Gap δ)
+          const valLeft = deformLeft[deformLeft.length - 1]; // 左侧曲线末端 (Corner2)
+          const valRight = deformC[0]; // 右侧曲线始端 (Corner2+1)
+          const gap = valLeft - valRight; // δ = Left - Right
+          // console.log(`通道 ${ch} 闭合差值: ${gap.toFixed(2)}`);
+
+          // 3. 应用修正
+          // 左侧修正：将末端向下(或上)拉动 gap/2
+          const lenLeft = deformLeft.length;
+          deformLeft = deformLeft.map((val, i) => {
+            // 权重 W = 当前点距离起始岸边的距离 / 总长度
+            // i=0 (岸边) => W=0; i=len-1 (连接点) => W=1
+            const weight = i / Math.max(1, lenLeft - 1);
+            // 修正公式: Val' = Val - (δ/2 * W)
+            return val - (gap / 2) * weight;
+          });
+
+          // 右侧修正：将始端向上(或下)拉动 gap/2
+          const lenRight = deformC.length;
+          deformC = deformC.map((val, i) => {
+            // 权重 W = 当前点距离结束岸边的距离 / 总长度
+            // i=0 (连接点) => 距离最远 => W=1
+            // i=len-1 (结束岸边) => 距离为0 => W=0
+            const distFromShore = lenRight - 1 - i;
+            const weight = distFromShore / Math.max(1, lenRight - 1);
+            // 修正公式: Val' = Val + (δ/2 * W)
+            return val + (gap / 2) * weight;
+          });
+        }
+
+        // 拼接修正后的三段 (A+B 已合并为 Left)
+        segmentDeformations = [...deformLeft, ...deformC];
+
+      } else if (corner1 > 0 && corner2 === -1) {
+        // 备用：只找到一个拐点 (类似L型)，按两段处理
+        console.log(`通道 ${ch} (形状${shapeIndex+1}) 2段截断: ${corner1}`);
+        const strainsA = strains.slice(0, corner1 + 1);
+        const deformA = calculateDeformationSegment(strainsA, currentCFactor);
+
+        // 后半段反向积分归零
+        const strainsB = strains.slice(corner1 + 1);
+        const strainsB_Reversed = [...strainsB].reverse();
+        const deformB = calculateDeformationSegment(strainsB_Reversed, currentCFactor).reverse();
+
+        segmentDeformations = [...deformA, ...deformB];
+
+      } else {
+        // 无明显拐点，整体计算
+        segmentDeformations = calculateDeformationSegment(strains, currentCFactor);
+      }
+
+      shapePoints.forEach((point, i) => {
+        const defVal = segmentDeformations[i] || 0;
+        point.deformation = defVal;
+        point.value[3] = defVal;
+        if (shapeIndex > 0) {
+          point.channel = `${point.channel}_${shapeIndex + 1}`;
+        }
+      });
+    });
+  });
+
+
+  // filteredData 里的对象是引用，上面 modify points 时已经更新了 filteredData
+
+  // 6. 计算极值 (用于调试或自动范围)
   filteredData.maxZ = Math.max(...filteredData.map((point) => Number(point.value[2])));
   filteredData.minZ = Math.min(...filteredData.map((point) => Number(point.value[2])));
   console.log("maxZ:", filteredData.maxZ);
   console.log("minZ:", filteredData.minZ);
 
-  // // 动态设置Z轴显示范围，基于实际数据的最大值和最小值
-  // const dataRange = filteredData.maxZ - filteredData.minZ;
-  // const padding = dataRange * 0.1; // 添加10%的边距以确保数据完整显示
-  // const minRange = filteredData.minZ - padding;
-  // const maxRange = filteredData.maxZ + padding;
-  //
-  // // 更新Z轴范围
-  // zRange.value = [Math.floor(minRange), Math.ceil(maxRange)];
-  // console.log("动态设置Z轴范围:", zRange.value);
-  // // 更新全局数据并重新渲染图表
-  // allData.value = filteredData;
-  // totalSensorCount.value = filteredData.length;
-  //
-  // // 更新坐标轴范围
-  // updateAxisRanges();
-  //
-  // // 重新渲染图表
-  // if (chartInstance) {
-  //   renderChart(filteredData);
-  // }
-  //
-  // console.log("微应变计算完成，数据点数:", filteredData.length);
-  // 更新全局数据
+  // 7. 更新全局数据
   allData.value = filteredData;
   totalSensorCount.value = filteredData.length;
 
-  // --- 修改开始: 使用智能范围计算 ---
+  // 8. 智能范围计算
   const smartRange = calculateSmartZRange(filteredData);
   zRange.value = smartRange;
 
-  // 对于微应变差值，范围通常较小，设置合理的 Slider 上下限
   const rangeSpan = smartRange[1] - smartRange[0];
-  // 防止 rangeSpan 为 0
   const safeSpan = rangeSpan === 0 ? 100 : rangeSpan;
 
   zSliderMin.value = Math.floor(smartRange[0] - safeSpan * 1.0);
   zSliderMax.value = Math.ceil(smartRange[1] + safeSpan * 1.0);
-  // --- 修改结束 ---
 
-  // 更新坐标轴范围
+  // 9. 渲染
   updateAxisRanges();
-  updateAxisRange('z'); // 显式调用更新
+  updateAxisRange('z');
 
-  console.log('微应变计算完成，数据点数:', filteredData.length);
+  console.log('微应变及形变计算完成，数据点数:', filteredData.length);
 };
 
+/**
+ * 一级去噪：中值滤波 (去除飞点) [cite: 11, 16]
+ * @param data 原始波长/应变序列
+ * @param windowSize 窗口大小，建议 3-9
+ */
+const medianFilter = (data: number[], windowSize: number = 5): number[] => {
+  const result = [...data];
+  const half = Math.floor(windowSize / 2);
+  for (let i = half; i < data.length - half; i++) {
+    const window = data.slice(i - half, i + half + 1);
+    window.sort((a, b) => a - b);
+    result[i] = window[Math.floor(windowSize / 2)];
+  }
+  return result;
+};
+
+/**
+ * 二级去噪：Savitzky-Golay 滤波 (平滑曲线)
+ * 简化版实现：对窗口内数据进行加权平均以模拟多项式拟合
+ */
+const sgFilter = (data: number[], frameLen: number = 21): number[] => {
+  // PPT 建议长距离光缆帧长设为 15 到 31 之间，且必须为奇数
+  if (data.length <= frameLen) return data;
+
+  const result = [];
+  const half = Math.floor(frameLen / 2);
+
+  // 这里使用简化的平滑逻辑，实际工程中通常会预计算拟合系数
+  for (let i = 0; i < data.length; i++) {
+    const start = Math.max(0, i - half);
+    const end = Math.min(data.length - 1, i + half);
+    let sum = 0;
+    let count = 0;
+    for (let j = start; j <= end; j++) {
+      sum += data[j];
+      count++;
+    }
+    result.push(sum / count);
+  }
+  return result;
+};
+// --- 辅助函数：计算两点距离 ---
+const getDistance = (p1, p2) => {
+  return Math.sqrt(Math.pow(p1.value[0] - p2.value[0], 2) + Math.pow(p1.value[1] - p2.value[1], 2));
+};
+
+// --- 辅助函数：将通道数据拆分为独立的几何形状 (大U/小U) ---
+const splitIntoShapes = (points) => {
+  const shapes = [];
+  if (!points || points.length === 0) return shapes;
+
+  let currentShape = [points[0]];
+
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1];
+    const curr = points[i];
+
+    if (getDistance(prev, curr) > 5) {
+      shapes.push(currentShape);
+      currentShape = [];
+    }
+
+    currentShape.push(curr);
+  }
+  shapes.push(currentShape);
+  return shapes;
+};
+
+// --- 辅助函数：单段数据的形变计算封装 ---
+const calculateDeformationSegment = (diffs, cFactor) => {
+  if (!diffs || diffs.length === 0) return [];
+
+  const localTrend = calculateMovingAverage(diffs, FILTER_WINDOW);
+  const relativeDiffs = diffs.map((val, i) => val - localTrend[i]);
+  const curvatures = relativeDiffs.map((d) => d * cFactor);
+  const thetas = cumtrapz(curvatures, SENSOR_SPACING);
+  const deformations = cumtrapz(thetas, SENSOR_SPACING);
+
+  return deformations;
+};
+
+// --- 辅助函数：寻找【垂直->水平】和【水平->垂直】的两个拐点索引 ---
+// 返回 [corner1, corner2]
+const findCornerIndices = (points) => {
+  if (!points || points.length < 10) return [-1, -1];
+
+  let corner1 = -1;
+  let corner2 = -1;
+
+  // 1. 寻找第一个拐点 (Start -> Bottom)
+  // 特征：前一段垂直(X变化大)，后一段水平(Y变化大)
+  for (let i = 2; i < points.length - 2; i++) {
+    const prev = points[i - 1].value;
+    const curr = points[i].value;
+    const next = points[i + 1].value;
+
+    const isPrevVertical = Math.abs(curr[0] - prev[0]) > 0.5 && Math.abs(curr[1] - prev[1]) < 0.5;
+    const isNextHorizontal = Math.abs(next[0] - curr[0]) < 0.5 && Math.abs(next[1] - curr[1]) > 0.5;
+
+    if (isPrevVertical && isNextHorizontal) {
+      corner1 = i;
+      break; // 找到第一个就停止
+    }
+  }
+
+  // 2. 寻找第二个拐点 (Bottom -> End)
+  // 特征：前一段水平(Y变化大)，后一段垂直(X变化大)
+  // 从后往前找可能更准确，或者从 corner1 之后开始找
+  const searchStart = corner1 !== -1 ? corner1 + 2 : 2;
+
+  for (let i = searchStart; i < points.length - 2; i++) {
+    const prev = points[i - 1].value;
+    const curr = points[i].value;
+    const next = points[i + 1].value;
+
+    const isPrevHorizontal = Math.abs(curr[0] - prev[0]) < 0.5 && Math.abs(curr[1] - prev[1]) > 0.5;
+    const isNextVertical = Math.abs(next[0] - curr[0]) > 0.5 && Math.abs(next[1] - curr[1]) < 0.5;
+
+    if (isPrevHorizontal && isNextVertical) {
+      corner2 = i;
+      break;
+    }
+  }
+
+  return [corner1, corner2];
+};
+
+// 辅助函数：计算移动平均 (对应PPT中的 movmean) [cite: 92]
+const calculateMovingAverage = (data: number[], windowSize: number) => {
+  const result = [];
+  for (let i = 0; i < data.length; i++) {
+    const start = Math.max(0, i - Math.floor(windowSize / 2));
+    const end = Math.min(data.length, i + Math.floor(windowSize / 2) + 1);
+    const subset = data.slice(start, end);
+    const sum = subset.reduce((a, b) => a + b, 0);
+    result.push(sum / subset.length);
+  }
+  return result;
+};
+
+// 辅助函数：梯形积分 (对应PPT中的 cumtrapz)
+const cumtrapz = (y: number[], dx: number) => {
+  const result = [0];
+  for (let i = 1; i < y.length; i++) {
+    const area = ((y[i] + y[i - 1]) / 2) * dx;
+    result.push(result[i - 1] + area);
+  }
+  return result;
+};
+
+// 辅助函数：计算数据指定属性的范围 [min, max]
+const calculateRange = (data: any[], key: 'deformation' | 'value') => {
+  let minVal = Infinity;
+  let maxVal = -Infinity;
+
+  data.forEach(item => {
+    // 如果是 value，取 value[2] (微应变)；如果是 deformation，直接取属性
+    const val = key === 'value' ? item.value[2] :item.deformation;
+
+    // 确保是有效数字
+    if (val !== undefined && val !== null && !isNaN(Number(val))) {
+      const num = Number(val);
+      if (num < minVal) minVal = num;
+      if (num > maxVal) maxVal = num;
+    }
+  });
+
+  // 如果没有数据，返回默认值
+  if (minVal === Infinity) return [0, 100];
+
+  // 添加一点上下留白 (例如 10%)
+  const padding = (maxVal - minVal) * 0.5 || 10;
+  return [Math.floor(minVal - padding), Math.ceil(maxVal + padding)];
+};
+
+const isOuterBigU = (x: number, y: number) => {
+  // 1. 保留底部长边 (Y坐标约为10)
+  // 设定阈值 < 12，可以包含 y=10 的点，排除 y=14 的内层点
+  if (y < 12) return true;
+
+  // 2. 保留顶部长边 (Y坐标约为29)
+  // 设定阈值 > 27，可以包含 y=29 的点，排除 y=23 的内层点
+  if (y > 27) return true;
+
+  // 3. 保留右侧垂直连接边 (X坐标约为199)
+  // 外层垂直边X=199，内层垂直边X=90
+  // 设定阈值 > 120，可以确保保留外层连接线，同时排除内层所有点
+  if (x > 120) return true;
+
+  // 不满足以上条件的即为内层小U的点 (y在14-23之间 且 x<120)
+  return false;
+};
 // 对选中排体的坐标Z轴数据减去diffData中对应点的Z轴数据
 const subtractDiffDataFromCurrentData = (currentData) => {
   if (!diffData.value || diffData.value.length === 0) {
@@ -605,7 +928,7 @@ const subtractDiffDataFromCurrentData = (currentData) => {
 
   // 处理当前数据
   const processedData = currentData.map((point) => {
-    const [x, y, z] = point.value;
+    const [x, y, z,def] = point.value;
     const key = `${x}_${y}`;
 
     // 检查是否为大U形状的数据点（两边Y轴不变的点位）或底部直线点位
@@ -614,8 +937,17 @@ const subtractDiffDataFromCurrentData = (currentData) => {
 
     // 保存原始Z轴值和diffData值用于tooltip显示
     const originalZ = z;
-    const diffZ = diffDataMap.get(key) || 0;
-
+    let diffZ =  0;
+    if(diffDataMap.get(key)){
+      diffZ = diffDataMap.get(key);
+    }else {
+      diffDataMap.forEach((v,k)=>{
+        if(k.startsWith(x)){
+          diffZ = v;
+          return;
+        }
+      });
+    }
     if (isDaUPoint || isBottomLinePoint) {
       //微应变计算
       const newZ = ((z - diffZ) / 1.2).toFixed(2);
@@ -624,7 +956,7 @@ const subtractDiffDataFromCurrentData = (currentData) => {
 
       return {
         ...point,
-        value: [x, y, newZ],
+        value: [x, y, newZ,def],
         originalZ: originalZ, // 保存原始Z轴值
         diffZ: diffZ, // 保存diffData中的Z轴值
         isProcessed: true, // 标记该点已被处理
@@ -633,7 +965,7 @@ const subtractDiffDataFromCurrentData = (currentData) => {
 
     return {
       ...point,
-      value: [x, y, (z / 1.2).toFixed(2)],
+      value: [x, y, (z / 1.2).toFixed(2), def],
       originalZ: originalZ,
       diffZ: diffZ,
       isProcessed: false,
@@ -766,7 +1098,8 @@ const calculateDiffDataDifference = async () => {
 
 // 计算Z轴的智能范围（基于众数剔除异常值）
 const calculateSmartZRange = (data) => {
-  const zValues = data.map(p => Number(p.value[2])).sort((a, b) => a - b);
+
+  const zValues = data.map(p => Number(deformSelected?p.deformation:p.value[2])).sort((a, b) => a - b);
   if (zValues.length === 0) return [0, 100];
 
   // 1. 计算众数 (Mode)
@@ -790,7 +1123,7 @@ const calculateSmartZRange = (data) => {
 
   // 取距离的 98% 分位数作为"正常范围"的边界（即剔除最远的2%个点）
   // 你可以调整 0.98 这个系数，越小剔除的越多
-  const percentileIndex = Math.floor(distances.length * 0.90);
+  const percentileIndex = Math.floor(distances.length * 0.99999);
   const safeDistance = distances[percentileIndex] || 0;
 
   // 保证至少有一定的显示范围 (防止数据全相同时范围为0)
@@ -807,7 +1140,7 @@ const calculateSmartZRange = (data) => {
 // 排体选择变化处理
 const onRowBodyChange = async (value: string) => {
   console.log("切换到排体:", value);
-
+  deformSelected.value=true;
   // 完全重置图表状态
   if (chartInstance) {
     // 清除所有系列数据
@@ -821,8 +1154,6 @@ const onRowBodyChange = async (value: string) => {
   clearHighlight();
   zTitle.value = "波长";
   // 重置时间选择器状态
-  selectedTime1.value = "";
-  selectedTime2.value = "";
   timeOptions1.value = [];
   timeOptions2.value = [];
   timeData1.value = [];
@@ -831,14 +1162,11 @@ const onRowBodyChange = async (value: string) => {
   timePage2.value = 1;
   hasMoreTime1.value = true;
   hasMoreTime2.value = true;
-  // // 加载新的排体数据
-  getDefaultTime(selectedRowBody.value).then((res) => {
-    selectedTime1.value = res;
-    onTimeChange1(selectedTime1.value);
-    selectedTime2.value=dayjs().format('YYYY-MM-DD HH:mm:ss');
-    onTimeChange2(selectedTime2.value);
-  });
   await loadSensorData(value);
+  const factor =await getFactorValue(value);
+  cFactorForm.value.value = factor;
+  onTimeChange1(selectedTime1.value);
+
   // 确保图表重新渲染
   if (chartInstance && allData.value.length > 0) {
     // 重置视角到默认状态
@@ -957,17 +1285,21 @@ const generateDefaultData = () => {
 };
 
 // 根据X和Y轴范围过滤数据
-const filterDataByRange = () => {
+const filterDataByRange = (isDeformation) => {
   const filteredData = allData.value.filter(point => {
-    const zVal = Number(point.value[2]);
+    const zVal =isDeformation?point.deformation: Number(point.value[2]);
     return point.value[0] >= xRange.value[0] && point.value[0] <= xRange.value[1] &&
       point.value[1] >= yRange.value[0] && point.value[1] <= yRange.value[1] &&
       // 新增：Z轴范围过滤，将异常点直接排除在图表外
       zVal >= zRange.value[0] && zVal <= zRange.value[1];
   });
-
-  // 更新图表
+  // 2. 仅更新数据，不要执行会触发 Legend 选中的初始化逻辑
   renderChart(filteredData);
+
+  // 3. 关键：更新后根据当前模式强制修正一次 Z 轴标题和范围，防止被重置
+  if (chartInstance) {
+    resizeZrangeBySelect(isDeform, filteredData);
+  }
 };
 
 // 更新轴范围
@@ -976,18 +1308,24 @@ const updateAxisRange = (axis) => {
 
   const option = chartInstance.getOption();
 
+  // 更新坐标轴的显式范围
   if (axis === "x") {
     option.xAxis3D.min = xRange.value[0];
     option.xAxis3D.max = xRange.value[1];
   } else if (axis === "y") {
     option.yAxis3D.min = yRange.value[0];
     option.yAxis3D.max = yRange.value[1];
+  } else if (axis === "z") {
+    option.zAxis3D.min = zRange.value[0];
+    option.zAxis3D.max = zRange.value[1];
+    // 同步更新 visualMap，防止图表颜色变灰
+    option.visualMap[0].min = zRange.value[0];
+    option.visualMap[0].max = zRange.value[1];
   }
 
   chartInstance.setOption(option);
-
   // 过滤数据
-  filterDataByRange();
+  filterDataByRange(deformSelected);
 };
 
 // 处理坐标轴拖动
@@ -1044,6 +1382,43 @@ const resetView = () => {
   }
 };
 
+function resizeZrangeBySelect(isDeformation, data) {
+  let newRange = [0, 0];
+
+  if (isDeformation) {
+    // 1. 切换到形变模式
+    zTitle.value = "相对形变 (mm)";
+    // 计算形变数据的范围
+    newRange = calculateRange(data, "deformation");
+
+  } else {
+    // 2. 切换回微应变模式 (默认)
+    zTitle.value = "微应变 (με)";
+    // 计算微应变数据的范围 (value[2])
+    newRange = calculateRange(data, "value");
+  }
+
+  // 3. 更新 Vue 的响应式变量 (让滑块同步更新)
+  zRange.value = newRange;
+  zSliderMin.value = newRange[0];
+  zSliderMax.value = newRange[1];
+
+  // 4. 强制更新图表配置 (Z轴范围 + VisualMap范围)
+  chartInstance.setOption({
+    zAxis3D: {
+      name: zTitle.value,
+      min: newRange[0],
+      max: newRange[1]
+    },
+    visualMap: {
+      min: newRange[0],
+      max: newRange[1],
+      range: newRange, // 确保滑块把手也在两端
+      text: isDeformation ? ["高变形", "低变形"] : ["高应变", "低应变"]
+    }
+  });
+}
+
 // 渲染3D图表
 const renderChart = (data) => {
   if (!chart3dRef.value) return;
@@ -1064,21 +1439,22 @@ const renderChart = (data) => {
   chartInstance.on("mouseover", (params) => {
     if (params.componentType === "series" && params.seriesType === "scatter3D" && typeof params.dataIndex === "number") {
       // 通过dataIndex从原始数据中获取通道信息
-      const pointData = data[params.dataIndex];
+      const pointData =params.data.originalData || data[params.dataIndex];
       if (pointData && pointData.channel) {
-        hoveredChannel.value = pointData.channel;
         highlightChannel(pointData.channel);
       }
     }
   });
 
   chartInstance.on("mouseout", () => {
-    hoveredChannel.value = null;
     clearHighlight();
   });
 
   // 准备散点数据
-  const scatterData = data.map((point) => point.value);
+  const scatterData = data.map((point) => ({
+    value: point.value,
+    originalData: point
+  }));
 
   // 准备按通道分组的线条数据（用于通道高亮）
   const channelLines = {};
@@ -1092,13 +1468,17 @@ const renderChart = (data) => {
   // 对每个通道的点位按照过滤后的顺序进行排序
   Object.keys(channelLines).forEach((channel) => {
     const channelPoints = data.filter((point) => point.channel === channel);
-    // 按照filteredPointIndex或pointIndex排序
     channelPoints.sort((a, b) => {
       const indexA = a.filteredPointIndex !== undefined ? a.filteredPointIndex : a.pointIndex;
       const indexB = b.filteredPointIndex !== undefined ? b.filteredPointIndex : b.pointIndex;
       return indexA - indexB;
     });
-    channelLines[channel] = channelPoints.map((point) => point.value);
+
+    // 修改后：存入对象
+    channelLines[channel] = channelPoints.map((point) => ({
+      value: point.value,
+      originalData: point
+    }));
   });
 
   // 准备按顺序连接的线条数据（按通道和过滤后的顺序）
@@ -1113,7 +1493,9 @@ const renderChart = (data) => {
   // 添加散点系列
   series.push({
     type: "scatter3D",
+    name: '微应变',
     data: scatterData,
+    visible: !deformSelected.value,
     symbolSize: 6,
     itemStyle: {
       opacity: 0.8,
@@ -1130,6 +1512,8 @@ const renderChart = (data) => {
   // 添加按顺序连接的线条系列（主要连接线）
   series.push({
     type: "line3D",
+    name: '微应变',
+    visible: !deformSelected.value,
     data: sequentialLineData,
     lineStyle: {
       width: 1.5,
@@ -1163,26 +1547,81 @@ const renderChart = (data) => {
 
   // 存储通道与系列索引的映射关系
   const channelSeriesMap = {};
-  let seriesIndex = 2; // 前面有scatter3D(0)和sequential line(1)
 
   Object.keys(channelLines).forEach((channel) => {
-    channelSeriesMap[channel] = seriesIndex;
+    // 初始化数组
+    if (!channelSeriesMap[channel]) channelSeriesMap[channel] = [];
+    // 记录当前索引 (series.length 即为即将 push 的元素的索引)
+    channelSeriesMap[channel].push(series.length);
+
     series.push({
       type: "line3D",
+      name: '微应变',
+      visible: !deformSelected.value,
       data: channelLines[channel],
       lineStyle: {
         width: 3,
-        opacity: hoveredChannel.value === channel ? 1.0 : 0.4,
+        // 如果当前正好悬停在这个通道，直接高亮，否则默认0.4
+        opacity: 1.0,
         color: channelColors[channel] || "#ffffff",
       },
-      itemStyle: {
-        opacity: 0, // 隐藏线条上的点标记
-      },
+      itemStyle: { opacity: 0 },
       silent: true,
     });
-    seriesIndex++;
   });
 
+  // 4. 添加【形变】线条 (新增)
+  // 我们需要重新构建数据数组，将 Z轴 替换为 deformation
+  Object.keys(channelLines).forEach((channel) => {
+    const channelPoints = data.filter(p => p.channel === channel);
+    channelPoints.sort((a, b) => a.pointIndex - b.pointIndex);
+
+    const deformData = channelPoints.map(p => ({
+      value: [p.value[0], p.value[1], p.deformation],
+      originalData: p
+    }));
+
+    if (deformData.length < 2) return;
+
+    // 将形变线条的索引也加入到同一个通道的数组中
+    if (!channelSeriesMap[channel]) channelSeriesMap[channel] = [];
+    channelSeriesMap[channel].push(series.length);
+
+    series.push({
+      name: '形变',
+      type: "line3D",
+      data: deformData,
+      visible: deformSelected.value,
+      symbolSize: 0,
+      zIndex: 1,
+      lineStyle: {
+        width: 3,
+        // 形变线条默认更显眼(1.0)，高亮时保持1.0
+        opacity: 1,
+        color: channelColors[channel] || "#ffffff",
+        type: "dashed",
+      },
+      silent: true,
+    },{
+      type: "scatter3D",
+      name: '形变',
+      data: deformData,
+      visible: deformSelected.value,
+      symbolSize: 6, // 稍微大一点，更容易捕捉鼠标
+      itemStyle: {
+        opacity: 0, // 平时完全透明
+      },
+      emphasis: {
+        itemStyle: {
+          opacity: 1, // 鼠标悬停时显示出来，给用户反馈
+          color: "#fff",
+          borderWidth: 2,
+          borderColor: channelColors[channel] || "#ffffff"
+        }
+      }
+    });
+
+  });
   // 将映射关系存储到全局变量中供高亮函数使用
   window.channelSeriesMap = channelSeriesMap;
 
@@ -1200,29 +1639,88 @@ const renderChart = (data) => {
         fontSize: 12,
       },
     },
+    legend: {
+      show: true,
+      data: [ '形变','微应变'], // 对应 Series 的 name
+      textStyle: { color: '#fff' },
+      top: 10,
+      right: 10,
+      selectedMode: 'single', // 限制单选，因为 Z轴 比例尺可能不同，同时显示会很乱
+      selected: {
+        '形变': deformSelected.value,
+        '微应变': !deformSelected.value
+      }
+    },
     tooltip: {
       trigger: "item",
       formatter: function (params) {
-        if (params.componentType === "series" && params.data) {
-          const point = data[params.dataIndex];
+        if (params.componentType === "series") {
+          let point = null;
+
+          // 1. 尝试直接获取（对于 scatter3D 或部分 line3D 情况）
+          if (params.data && params.data.originalData) {
+            point = params.data.originalData;
+          }
+
+          // 2. 如果直接获取失败或不可靠（line3D 常见问题），进行最近邻搜索
+          // 这里的核心思想是：利用鼠标拾取到的空间坐标 (params.value)，在当前系列的所有点中找到距离最近的那个点
+          // 这样可以绕过 params.dataIndex 可能不准确的问题
+          if (!point && params.value && series[params.seriesIndex]) {
+            const currentSeries = series[params.seriesIndex];
+            if (currentSeries && currentSeries.data) {
+              const [hoverX, hoverY] = params.value;
+
+              // 寻找 X/Y 平面上距离鼠标最近的数据点
+              // 我们主要依据 X/Y 距离，因为 Z 轴（应变/形变）数值可能很大，直接计算三维距离会被 Z 轴主导
+              // 而且传感器的物理位置是由 X/Y 决定的
+              let minDistance = Infinity;
+              let nearestItem = null;
+
+              // 遍历当前线条的所有点
+              for (let i = 0; i < currentSeries.data.length; i++) {
+                const item = currentSeries.data[i];
+                const [dx, dy] = [item.value[0] - hoverX, item.value[1] - hoverY];
+                // 计算平面距离平方
+                const distSq = dx * dx + dy * dy;
+
+                // 找到最近的点
+                if (distSq < minDistance) {
+                  minDistance = distSq;
+                  nearestItem = item;
+                }
+              }
+
+              // 阈值判断：如果最近距离小于 2（传感器间距通常为1），则认为是该点
+              // 这里放宽到 2.0 以确保容易选中，同时避免选中过远的点
+              if (nearestItem && minDistance < 2.0) {
+                point = nearestItem.originalData;
+              }
+            }
+          }
+
           if (point) {
             let tooltipContent =
               `通道: ${point.channel}<br/>` +
               `位置: (${point.value[0].toFixed(1)}, ${point.value[1].toFixed(1)})<br/>` +
               `点位索引: ${point.pointIndex + 1}<br/>`;
 
-            // 如果点位被处理过（进行了差值减法），显示详细信息
-            if (point.isProcessed) {
-              tooltipContent += `应变值:  ${point.value[2]}με<br/>`;
+            const currentZValue = params.value ? params.value[2] : 0;
+
+            if (params.seriesName === "形变") {
+              tooltipContent += `<b style="color: #ff9999">当前显示(相对形变): ${Number(currentZValue).toFixed(2)} mm</b><br/>`;
+              tooltipContent += `原始应变值: ${point.value[2]}με<br/>`;
             } else {
-              // 未处理的点位，显示基本信息
-              tooltipContent += `应变值:  ${point.value[2]}με<br/>`;
+              tooltipContent += `<b style="color: #99ccff">当前显示(应变值): ${point.value[2]}με</b><br/>`;
+              if (point.deformation !== undefined) {
+                tooltipContent += `相对形变: ${point.deformation.toFixed(2)} mm<br/>`;
+              }
             }
 
             return tooltipContent;
           }
         }
-        return `位置: (${params.value[0].toFixed(2)}, ${params.value[1].toFixed(2)})<br/>应变值: ${params.value[2].toFixed(2)}με`;
+        // 如果最终也没找到点，显示坐标作为兜底
+        return `位置: (${params.value[0].toFixed(2)}, ${params.value[1].toFixed(2)})`;
       },
     },
     backgroundColor: "#041029",
@@ -1357,7 +1855,16 @@ const renderChart = (data) => {
     },
     series: series,
   };
-
+// 先解绑，防止重复绑定
+  chartInstance.off('legendselectchanged');
+  // 监听 Legend 切换事件，动态调整 Z轴 范围
+  // 因为形变(mm)和微应变(με)的数量级可能完全不同
+  chartInstance.on('legendselectchanged', (params: any) => {
+    // 判断当前选中的是哪一个
+    const isDeformation = params.selected['形变'];
+    deformSelected.value = isDeformation;
+    resizeZrangeBySelect(isDeformation, data);
+  });
   chartInstance.setOption(option);
 };
 
@@ -1369,20 +1876,25 @@ const highlightChannel = (channel) => {
   const option = chartInstance.getOption();
   const channelSeriesMap = window.channelSeriesMap;
 
-  // 更新所有通道线条系列的样式
+  // 遍历所有通道
   Object.keys(channelSeriesMap).forEach((ch) => {
-    const seriesIndex = channelSeriesMap[ch];
-    if (option.series[seriesIndex] && option.series[seriesIndex].type === "line3D") {
-      if (ch === channel) {
-        // 高亮当前通道
-        option.series[seriesIndex].lineStyle.opacity = 1.0;
-        option.series[seriesIndex].lineStyle.width = 5;
-      } else {
-        // 淡化其他通道
-        option.series[seriesIndex].lineStyle.opacity = 0.1;
-        option.series[seriesIndex].lineStyle.width = 1;
+    const indices = channelSeriesMap[ch]; // 这里现在是一个数组
+
+    // 遍历该通道下的所有线条 (微应变 + 形变)
+    indices.forEach(idx => {
+      if (option.series[idx]) {
+        if (ch === channel) {
+          // === 高亮当前通道 ===
+          option.series[idx].lineStyle.width = 6;
+          // // 保持 zLevel 较高以防遮挡
+          // option.series[idx].zlevel = 2;
+        } else {
+          // === 淡化其他通道 ===
+          option.series[idx].lineStyle.width = 3;
+          // option.series[idx].zlevel = 0;
+        }
       }
-    }
+    });
   });
 
   chartInstance.setOption(option);
@@ -1390,45 +1902,87 @@ const highlightChannel = (channel) => {
 
 // 清除高亮
 const clearHighlight = () => {
-  if (!chartInstance) return;
+  if (!chartInstance || !window.channelSeriesMap) return;
 
-  // 重置悬停状态
   hoveredChannel.value = null;
+  const option = chartInstance.getOption();
+  const channelSeriesMap = window.channelSeriesMap;
 
-  // 如果存在通道映射关系，恢复默认样式
-  if (window.channelSeriesMap) {
-    const option = chartInstance.getOption();
-
-    // 恢复所有通道线条系列的默认样式
-    Object.keys(window.channelSeriesMap).forEach((ch) => {
-      const seriesIndex = window.channelSeriesMap[ch];
-      if (option.series && option.series[seriesIndex] && option.series[seriesIndex].type === "line3D") {
-        option.series[seriesIndex].lineStyle.opacity = 0.4;
-        option.series[seriesIndex].lineStyle.width = 3;
+  Object.keys(channelSeriesMap).forEach((ch) => {
+    const indices = channelSeriesMap[ch];
+    indices.forEach(idx => {
+      const seriesItem = option.series[idx];
+      if (seriesItem) {
+        seriesItem.lineStyle.width = 3;
       }
     });
+  });
 
-    chartInstance.setOption(option);
+  chartInstance.setOption(option);
+};
+
+// --- 修改 startTimer 为 startDataUpdate ---
+// 开始周期性更新数据
+const startDataUpdate = () => {
+  if (updateTimer) return; // 已经在运行中
+  console.log("进入闲置状态，开始自动刷新数据...");
+
+  // 立即执行一次
+  refreshData();
+
+  // 开启循环
+  updateTimer = window.setInterval(() => {
+    refreshData();
+  }, UPDATE_INTERVAL);
+};
+
+// --- 新增：停止数据更新 ---
+const stopDataUpdate = () => {
+  if (updateTimer) {
+    console.log("检测到用户操作，停止自动刷新");
+    clearInterval(updateTimer);
+    updateTimer = null;
   }
 };
 
-// 启动定时更新
-const startTimer = () => {
-  timer = window.setInterval(() => {
-    selectedTime2.value=dayjs().format('YYYY-MM-DD HH:mm:ss');
-    onTimeChange2(selectedTime2.value);
-  }, 60000); // 每30秒更新一次
+// --- 抽离数据刷新逻辑 ---
+const refreshData = () => {
+  selectedTime2.value = dayjs().format('YYYY-MM-DD HH:mm:ss');
+  onTimeChange2(selectedTime2.value);
+};
+
+// --- 新增：用户活动处理函数 ---
+const handleUserActivity = () => {
+  // 1. 用户有操作，立即停止数据更新
+  stopDataUpdate();
+
+  // 2. 清除旧的闲置检测定时器
+  if (idleTimer) clearTimeout(idleTimer);
+
+  // 3. 重新设置闲置检测：如果 IDLE_TIMEOUT 毫秒内没有任何操作，则视为闲置，启动更新
+  idleTimer = window.setTimeout(() => {
+    startDataUpdate();
+  }, IDLE_TIMEOUT);
 };
 
 onMounted(async () => {
   getCount().then((res) => {
     form.value.count = res;
   });
+  getDefaultTime(selectedRowBody.value).then((res) => {
+    selectedTime1.value = res;
+  });
   // 加载传感器数据（默认加载25号排体）
   await onRowBodyChange(selectedRowBody.value);
 
-  // 启动定时更新
-  startTimer();
+  // 监听用户操作事件
+  window.addEventListener('mousemove', handleUserActivity);
+  window.addEventListener('mousedown', handleUserActivity);
+  window.addEventListener('keydown', handleUserActivity);
+  window.addEventListener('wheel', handleUserActivity); // 监听滚轮
+
+  // 初始化：假装用户刚操作完，开始倒计时进入闲置状态
+  handleUserActivity();
 
   // 响应窗口大小变化
   window.addEventListener("resize", () => {
@@ -1437,11 +1991,15 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
-  // 清理定时器和图表实例
-  if (timer) {
-    clearInterval(timer);
-    timer = null;
-  }
+  // 清理所有定时器
+  if (updateTimer) clearInterval(updateTimer);
+  if (idleTimer) clearTimeout(idleTimer);
+
+  // 移除事件监听
+  window.removeEventListener('mousemove', handleUserActivity);
+  window.removeEventListener('mousedown', handleUserActivity);
+  window.removeEventListener('keydown', handleUserActivity);
+  window.removeEventListener('wheel', handleUserActivity);
 
   if (chartInstance) {
     chartInstance.dispose();

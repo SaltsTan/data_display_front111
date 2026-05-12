@@ -165,7 +165,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import * as echarts from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
 import { VisualMapComponent, TooltipComponent, TitleComponent } from 'echarts/components';
-import { timeQuery, datqQuery } from '@/api/data';
+import {  datqQuery } from '@/api/data';
 import 'echarts-gl';
 import useECharts from '@/hooks/useEcharts';
 
