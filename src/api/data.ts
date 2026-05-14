@@ -98,3 +98,58 @@ export interface SensorDataPoint {
   channel: string;     // 通道名称
   pointIndex: number;  // 点位索引
 }
+
+// ==================== 排体变形可视化 (曲面) 相关 ====================
+
+/**
+ * 曲面网格数据传输对象
+ */
+export interface SurfaceMeshVO {
+  rowBody: string;
+  gridWidth: number;
+  gridHeight: number;
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+  zGrid: number[][];
+  largeULeft: number[][];
+  largeURight: number[][];
+  largeUBottom: number[][];
+  smallULeft: number[][];
+  smallURight: number[][];
+  smallUBottom: number[][];
+  hasBrokenCable: boolean;
+  ghostCableIndices: number[];
+}
+
+/**
+ * 曲面计算请求参数
+ */
+export interface SurfaceRequest {
+  time1: string;
+  time2: string;
+  rowBody?: string;
+}
+
+/**
+ * 获取单个排体的曲面网格数据
+ */
+export function getSurfaceSingle(data: SurfaceRequest): Promise<SurfaceMeshVO> {
+  return request({
+    url: "/surface/segmented/single",
+    method: "post",
+    data: data,
+  });
+}
+
+/**
+ * 获取全部排体(19~25)的曲面网格数据
+ */
+export function getSurfaceAll(data: { time1: string; time2: string }): Promise<Record<string, SurfaceMeshVO>> {
+  return request({
+    url: "/surface/segmented/all",
+    method: "post",
+    data: data,
+  });
+}
